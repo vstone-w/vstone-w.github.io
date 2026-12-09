@@ -164,6 +164,79 @@
       border-radius: 0 !important;
     }
 
+    /* ---------- 分类页：卡片网格 ---------- */
+    main div.content:has(> .card.categories) {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    main .card.categories {
+      border: 1px solid #dfe9f3 !important;
+      border-radius: 10px !important;
+      background: #fff !important;
+      box-shadow: 0 1px 3px rgba(30, 60, 120, 0.06) !important;
+      margin: 0 !important;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    main .card.categories:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(30, 60, 120, 0.12) !important;
+    }
+
+    main .card.categories .card-header {
+      padding: 1.05rem 1.15rem !important;
+      background: none !important;
+      border: none !important;
+      align-items: center !important;
+    }
+
+    /* 文件夹图标 → 彩色圆角方块，每类一个配色 */
+    main .card.categories .far.fa-folder {
+      width: 2.5rem !important;
+      height: 2.5rem !important;
+      line-height: 2.5rem !important;
+      text-align: center;
+      border-radius: 9px;
+      font-size: 1.05rem;
+      color: #fff !important;
+    }
+
+    main .card.categories:nth-of-type(4n + 1) .far.fa-folder {
+      background: linear-gradient(135deg, #6366f1, #818cf8);
+    }
+
+    main .card.categories:nth-of-type(4n + 2) .far.fa-folder {
+      background: linear-gradient(135deg, #10b981, #34d399);
+    }
+
+    main .card.categories:nth-of-type(4n + 3) .far.fa-folder {
+      background: linear-gradient(135deg, #f43f5e, #fb7185);
+    }
+
+    main .card.categories:nth-of-type(4n + 4) .far.fa-folder {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    }
+
+    main .card.categories .card-header a {
+      font-size: 1.06rem !important;
+      font-weight: 600 !important;
+    }
+
+    /* 文章数 → 小徽章 */
+    main .card.categories .card-header .text-muted.small {
+      background: #eef3f9;
+      color: #46617f !important;
+      border-radius: 999px;
+      padding: 0.1rem 0.6rem;
+      font-size: 0.78rem !important;
+    }
+
+    main .card.categories .category-trigger i {
+      color: #a9bdd4;
+    }
+
     html {
       scroll-padding-top: 64px;
     }
