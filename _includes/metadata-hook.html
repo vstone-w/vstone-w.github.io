@@ -408,6 +408,47 @@
       paint(btn, window.__favHas(u0));
       meta.appendChild(btn);
     }
+
+    /* 文章页三栏：TOC 面板移到左侧；右栏注入「同分类文章」并把最近更新/热门标签移过去 */
+    var panel = document.getElementById("panel-wrapper");
+    var tocEl = document.getElementById("toc");
+    if (panel && tocEl && window.matchMedia("(min-width: 1200px)").matches) {
+      panel.classList.add("nx-toc-panel");
+      var rowEl = panel.parentElement;
+      var col = document.createElement("aside");
+      col.className = "nx-right-col";
+      col.innerHTML = '<div class="nx-widget"><div class="nx-widget-title">同分类文章</div><div id="nx-same-cat">加载中…</div></div>';
+      rowEl.appendChild(col);
+      var access = panel.querySelector(".access");
+      if (access) col.appendChild(access);
+      var cats = Array.prototype.map.call(
+        main.querySelectorAll('.post-meta a[href*="/categories/"]'),
+        function (a) {
+          var seg = (a.getAttribute("href") || "").split("/categories/")[1] || "";
+          try { return decodeURIComponent(seg.replace(/\/$/, "")).toLowerCase(); }
+          catch (e) { return seg.toLowerCase(); }
+        }
+      ).filter(Boolean);
+      fetch("/assets/js/data/search.json").then(function (r) { return r.json(); }).then(function (items) {
+        var box = document.getElementById("nx-same-cat");
+        if (!box) return;
+        var same = items.filter(function (it) {
+          if (!it.url || it.url === location.pathname) return false;
+          var cs = String(it.categories || "").split(",").map(function (s) { return s.trim().toLowerCase(); });
+          return cs.some(function (c) { return c && cats.indexOf(c) !== -1; });
+        }).slice(0, 6);
+        if (!same.length) {
+          box.innerHTML = '<span style="color:#9aa3ad;">暂无同分类文章</span>';
+          return;
+        }
+        box.innerHTML = same.map(function (it) {
+          return '<a class="nx-same-item" href="' + it.url + '">' + it.title + "</a>";
+        }).join("");
+      }).catch(function () {
+        var w = col.querySelector(".nx-widget");
+        if (w) w.parentNode.removeChild(w);
+      });
+    }
   });
 
   /* 收藏切换：文档级委托，监听器不会被页面重渲染销毁 */
@@ -465,5 +506,68 @@
 
   #fav-btn i {
     margin-right: 0.3rem;
+  }
+
+  /* ---------- 文章页三栏：左大纲 / 中正文 / 右同分类+最近更新 ---------- */
+  @media (min-width: 1200px) {
+    #panel-wrapper.nx-toc-panel {
+      order: -1 !important;
+      flex: 0 0 235px !important;
+      width: 235px !important;
+      position: sticky !important;
+      top: 64px !important;
+      max-height: calc(100vh - 84px);
+      overflow-y: auto;
+      padding-right: 0.4rem !important;
+      font-size: 0.86rem;
+    }
+
+    #main-wrapper .row > main {
+      flex: 1 1 auto !important;
+      width: auto !important;
+      max-width: none !important;
+    }
+
+    .nx-right-col {
+      flex: 0 0 250px !important;
+      width: 250px !important;
+      font-size: 0.87rem;
+    }
+
+    .nx-widget {
+      border: 1px solid rgba(28, 42, 68, 0.08);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .nx-widget-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #24344d;
+      margin: 0 0 0.55rem !important;
+    }
+
+    .nx-same-item {
+      display: block;
+      padding: 0.28rem 0;
+      color: #3d5a7a !important;
+      text-decoration: none !important;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nx-same-item:hover {
+      color: #1c3d5a !important;
+    }
+  }
+
+  @media (max-width: 1199.98px) {
+    .nx-right-col {
+      display: none !important;
+    }
   }
 </style>
