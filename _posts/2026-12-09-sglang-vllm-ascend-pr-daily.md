@@ -96,6 +96,7 @@ DSpark 投机解码服务开箱即用 + session-sticky DP 路由 + mHC/Confidenc
 | [#56204](https://github.com/sgl-project/sglang/pull/56204) | @phphlio1 | glm-5.3-flash：TRT-LLM MHA draft 下保持 DSA page size |
 | 🚧 [#56259](https://github.com/sgl-project/sglang/pull/56259) | @chushic | [AMD] GLM-5.3-Flash：DSA k-pool split top-k（长上下文 MTP target verify） |
 | 🚧 [#56257](https://github.com/sgl-project/sglang/pull/56257) | @chushic | [AMD] GLM-5.3-Flash：DSA target-verify 稀疏注意力单次 launch 打包 |
+| 🚧 [#56391](https://github.com/sgl-project/sglang/pull/56391) | @amd-pedghazi | [AMD] deepseek-v4.1：HIP decoder tail 采用 Mega-mHC 的 seam 选择 |
 | [#56422](https://github.com/sgl-project/sglang/pull/56422) | @aditya3799 | deepseek_vl2：identity projector 初始化 self.layers（修复） |
 | 🚧 [#56176](https://github.com/sgl-project/sglang/pull/56176) | @ychu824 | deepseek_ocr：SAM global-block relative-position attention 融合 |
 | [#56357](https://github.com/sgl-project/sglang/pull/56357) | @jamesjxliu | engram fetch overlap 支持 |
@@ -236,6 +237,9 @@ in-flight 请求排空 + HTTP 503 准入门控，睡眠/唤醒不再打断在途
 | [#56318](https://github.com/sgl-project/sglang/pull/56318) | @the0cp | observability：防并发 tokenizer worker 破坏 metrics JSONL |
 | [#56308](https://github.com/sgl-project/sglang/pull/56308) | @Hert4 | openai：流在首 token 前 abort 时返回 HTTP 错误状态 |
 | [#56281](https://github.com/sgl-project/sglang/pull/56281) | @pollow | platform：新增 SRTPlatform.validate_generate_request 钩子并迁移 MLX 检查（重构） |
+| 🚧 [#56147](https://github.com/sgl-project/sglang/pull/56147) | @zijiexia | entrypoints：/metrics 移出事件循环 |
+| [#56307](https://github.com/sgl-project/sglang/pull/56307) | @junguanghe | observability：/metrics 支持 name[] 过滤（多进程） |
+| [#56194](https://github.com/sgl-project/sglang/pull/56194) | @hzh0425 | mem_cache：移除 state-slot admission 防御性 getattr（重构） |
 
 另：session 稳定性系列（@hnyls2002）：[#56449](https://github.com/sgl-project/sglang/pull/56449) 空闲流式会话回收、[#56442](https://github.com/sgl-project/sglang/pull/56442) spec turn 未写 bonus-token KV 隔离、[#56427](https://github.com/sgl-project/sglang/pull/56427) 跨 LoRA/缓存盐读取防护、[#56353](https://github.com/sgl-project/sglang/pull/56353) retract 流式 turn 保活、[#56351](https://github.com/sgl-project/sglang/pull/56351) 缓存节点查询应答。
 
@@ -244,7 +248,7 @@ in-flight 请求排空 + HTTP 503 准入门控，睡眠/唤醒不再打断在途
 | PR | 主题 | 要点 |
 | --- | --- | --- |
 | [#56454](https://github.com/sgl-project/sglang/pull/56454) / [#56453](https://github.com/sgl-project/sglang/pull/56453) / [#56452](https://github.com/sgl-project/sglang/pull/56452) / [#56451](https://github.com/sgl-project/sglang/pull/56451) | minimax_m3 性能四连 | CuTe DSL 低 batch 稀疏 decode attention、TP4 融合 attention front、one-shot Lamport all-reduce+norm、低 batch o_proj MXFP8 GEMM（@zijiexia） |
-| [#56428](https://github.com/sgl-project/sglang/pull/56428) 等五条 | muse-spark 提速 | AMD gfx950 EP4 verify / hipBLASLt FP8·BF16 GEMM / FlyDSL 滑窗 prefill 系列 |
+| [#56428](https://github.com/sgl-project/sglang/pull/56428) / [#56306](https://github.com/sgl-project/sglang/pull/56306) / [#56302](https://github.com/sgl-project/sglang/pull/56302) / [#56299](https://github.com/sgl-project/sglang/pull/56299) / [#56297](https://github.com/sgl-project/sglang/pull/56297) | muse-spark 提速 | AMD gfx950 EP4 verify / hipBLASLt FP8·BF16 GEMM / FlyDSL 滑窗 prefill 系列 |
 | [#56444](https://github.com/sgl-project/sglang/pull/56444) | Kimi-K3.1 | [AMD] 预填充优化：row-sharded 默认、chunked o_proj RS、2-chunk A8W4/latent overlap |
 | [#55249](https://github.com/sgl-project/sglang/pull/55249) | kimi_k3 | attention-TP shared-expert 集合通信侧流重叠 ✅ |
 | [#56383](https://github.com/sgl-project/sglang/pull/56383) | qwen4 | 多模态 target batch 复用 breakable prefill CUDA graph |
@@ -258,6 +262,7 @@ in-flight 请求排空 + HTTP 503 准入门控，睡眠/唤醒不再打断在途
 | [#56343](https://github.com/sgl-project/sglang/pull/56343) / [#56415](https://github.com/sgl-project/sglang/pull/56415) | diffusion | 全块 CAKE 稠密注意力 / Ulysses head group 两波 attention tiles |
 | [#55159](https://github.com/sgl-project/sglang/pull/55159) / [#44018](https://github.com/sgl-project/sglang/pull/44018) | diffusion ✅ | 视频任务 latent 预览流式输出 / 每请求可选 TAESD/TAEHV 轻量解码器 |
 | [#55649](https://github.com/sgl-project/sglang/pull/55649) | 修复 ✅ | gpt-oss：流水线并行专家权重加载 |
+| [#53219](https://github.com/sgl-project/sglang/pull/53219) | minimax-m3 ✅ | MSA-v1 页表改用一次 2-D gather 构建 |
 | [#56410](https://github.com/sgl-project/sglang/pull/56410) | 修复 | [AMD] qwen3_5：在线 MXFP4 GDN 只作用于量化 checkpoint |
 | [#54733](https://github.com/sgl-project/sglang/pull/54733) | 性能 ✅ | minimax-m3：decode radix top-k 提前释放实例化 |
 
@@ -396,15 +401,18 @@ DeepSeek V4.1 合格层在 A5 上启用 MegaMHC；DeepGEMM-Ascend / DeepSelect /
 | [#25207](https://github.com/vllm-project/vllm-ascend/pull/25207) / 🚧 [#25204](https://github.com/vllm-project/vllm-ascend/pull/25204) | Kimi | 融合 decode 算子合并 / A5 集成 FlashInfer Ascend 算子（draft） |
 | [#25077](https://github.com/vllm-project/vllm-ascend/pull/25077) / 🚧 [#25170](https://github.com/vllm-project/vllm-ascend/pull/25170) | Kimi | latent MoE stages 重叠 / KDA Conv1d 融合移植 A3 |
 | [#25064](https://github.com/vllm-project/vllm-ascend/pull/25064) / [#24834](https://github.com/vllm-project/vllm-ascend/pull/24834) | Kimi ✅ | KDA+shared-expert token padding 融合（A3 backport）/ KDA 输出 pad_rows 后再 SP reduce-scatter |
+| [#24916](https://github.com/vllm-project/vllm-ascend/pull/24916) | Kimi ✅ | Kimi-K3 reasoning 抽取与 token 计数 backport（v0.30.0） |
 | [#25183](https://github.com/vllm-project/vllm-ascend/pull/25183) / [#25175](https://github.com/vllm-project/vllm-ascend/pull/25175) | Qwen4Exp | GDN metadata reuse 恢复 / AscendC ChunkGDN prefill（A3） |
+| [#25214](https://github.com/vllm-project/vllm-ascend/pull/25214) | Qwen4Exp | Qwen3.8-27B FIA + MTP E2E 覆盖 |
 | [#25161](https://github.com/vllm-project/vllm-ascend/pull/25161) / [#25160](https://github.com/vllm-project/vllm-ascend/pull/25160) | Qwen4Exp | RecoverSSM 绑定与同步恢复图 / TileLang GDN RecoverSSM 算子（A5） |
 | [#25152](https://github.com/vllm-project/vllm-ascend/pull/25152) / [#25046](https://github.com/vllm-project/vllm-ascend/pull/25046) / [#25028](https://github.com/vllm-project/vllm-ascend/pull/25028) | Qwen4Exp | QSA cache/GBSA/rotary 优化 / QSA HND KV 布局端到端 / QSA indexer metadata 融合 |
 | [#25142](https://github.com/vllm-project/vllm-ascend/pull/25142) / [#22567](https://github.com/vllm-project/vllm-ascend/pull/22567) ✅ | Qwen | Qwen3 Q/K RMSNorm+RoPE 显式融合 / norm+quant 编译融合显式化 |
-| [#25119](https://github.com/vllm-project/vllm-ascend/pull/25119) 等五条 | 算子防护 | @qhy991 连投 rms_norm_dynamic_quant、add_rms_norm_bias、swiglu_quant、split_qkv_rmsnorm_rope 零行/溢出/mask 防护修复 |
+| [#25119](https://github.com/vllm-project/vllm-ascend/pull/25119) / [#25118](https://github.com/vllm-project/vllm-ascend/pull/25118) / [#25113](https://github.com/vllm-project/vllm-ascend/pull/25113) / [#25112](https://github.com/vllm-project/vllm-ascend/pull/25112) / [#25111](https://github.com/vllm-project/vllm-ascend/pull/25111) | 算子防护 | @qhy991 连投 rms_norm_dynamic_quant、add_rms_norm_bias、swiglu_quant、split_qkv_rmsnorm_rope 零行/溢出/mask 防护修复 |
 | [#25150](https://github.com/vllm-project/vllm-ascend/pull/25150) | 修复 | A3 跨机 MRV2 PP 采样广播走 AI CPU |
 | [#24914](https://github.com/vllm-project/vllm-ascend/pull/24914) ✅ | 修复 | Engram 辅助流 Breakable PIECEWISE 修复 |
 | [#25117](https://github.com/vllm-project/vllm-ascend/pull/25117) / [#25144](https://github.com/vllm-project/vllm-ascend/pull/25144) | 修复 | idle DP dummy batch 上限 / V2 warmup 后清理 masked draft SWA KV pages |
 | [#25085](https://github.com/vllm-project/vllm-ascend/pull/25085) | 修复 | Mooncake hybrid KV receive 失败上报 scheduler |
+| [#24402](https://github.com/vllm-project/vllm-ascend/pull/24402) | 修复 ✅ | ThreadedWatchDog dump_stack patch（v0.34.0） |
 | [#25166](https://github.com/vllm-project/vllm-ascend/pull/25166) / [#25156](https://github.com/vllm-project/vllm-ascend/pull/25156) / [#25051](https://github.com/vllm-project/vllm-ascend/pull/25051) | LoRA | 图捕获避免索引展开 / A5 用 PyTorch LoRA backend / projection layouts 修复 |
 | [#23331](https://github.com/vllm-project/vllm-ascend/pull/23331) / [#23881](https://github.com/vllm-project/vllm-ascend/pull/23881) | LoRA ✅ | LoRA/ops 循环导入 / 310P 恢复 AscendC LoRA kernels |
 | [#24529](https://github.com/vllm-project/vllm-ascend/pull/24529) ✅ | 同步 | Main2Main 1204 |
