@@ -72,11 +72,23 @@
 
     #sidebar .nav-item {
       width: auto !important;
+      display: flex !important;
+      align-items: center !important;
+      padding: 0 !important;
+      line-height: 1.4 !important;
+    }
+
+    /* 主题给激活项留的伪元素装饰/行高差异，全部中和 */
+    #sidebar .nav-item.active::before,
+    #sidebar .nav-item.active::after {
+      content: none !important;
+      display: none !important;
     }
 
     #sidebar .nav-link {
       padding: 0.12rem 0.15rem !important;
       font-size: 0.95rem !important;
+      line-height: 1.4 !important;
       text-transform: none !important;
       letter-spacing: normal !important;
       color: #e8eaed !important;
