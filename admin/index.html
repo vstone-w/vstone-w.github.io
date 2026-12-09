@@ -35,6 +35,8 @@
   .ok { color: #2e7d32; }
   .err { color: #b54848; }
   code { background: #eef3f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.85em; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  @media (max-width: 640px) { .meta-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -68,11 +70,23 @@
   </section>
 
   <section id="editor" hidden>
-    <b id="editor-title">编辑文章</b>
-    <label>文件名（必须形如 YYYY-MM-DD-名称.md，URL 会使用其中的“名称”）</label>
+    <b id="editor-title">新建文章</b>
+    <label>标题</label>
+    <input type="text" id="f-title" placeholder="文章标题">
+    <div class="meta-grid">
+      <div>
+        <label>分类（多个用逗号分隔）</label>
+        <input type="text" id="f-cats" placeholder="随笔">
+      </div>
+      <div>
+        <label>标签（多个用逗号分隔）</label>
+        <input type="text" id="f-tags" placeholder="sglang, NPU">
+      </div>
+    </div>
+    <label>文件名（自动生成，可手动修改；URL 使用其中的“名称”部分）</label>
     <input type="text" id="f-name">
-    <label>正文（Markdown，开头为 front matter）</label>
-    <textarea id="f-body" rows="22" spellcheck="false"></textarea>
+    <label>正文（Markdown，front matter 会根据上面的标题/分类/标签自动生成）</label>
+    <textarea id="f-body" rows="20" spellcheck="false"></textarea>
     <div class="row" style="margin-top:0.8rem;">
       <button id="btn-save">保存并发布</button>
       <button id="btn-close-editor" class="ghost">取消</button>
@@ -89,12 +103,17 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var token = "";
+  var editingSha = null;
+  var nameManuallyEdited = false;
 
   function setStatus(msg, cls) {
     var el = $("status");
     el.textContent = msg;
     el.className = cls || "";
   }
+
+  function storageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   function utf8ToB64(str) {
     return btoa(unescape(encodeURIComponent(str)));
@@ -121,10 +140,67 @@
     });
   }
 
+  /* ---------- front matter 解析 / 生成 ---------- */
+
+  function parseFront(text) {
+    var meta = [];
+    var body = text;
+    if (/^\uFEFF?---\s*\n/.test(text)) {
+      var end = text.indexOf("\n---", 3);
+      if (end !== -1) {
+        var head = text.slice(4, end);
+        body = text.slice(text.indexOf("\n", end + 1) + 1);
+        head.split("\n").forEach(function (line) {
+          var i = line.indexOf(":");
+          if (i > 0) meta.push([line.slice(0, i).trim(), line.slice(i + 1).trim()]);
+        });
+      }
+    }
+    return { meta: meta, body: body.replace(/^\s*\n/, "") };
+  }
+
+  function getMeta(meta, key) {
+    for (var i = 0; i < meta.length; i++) if (meta[i][0] === key) return meta[i][1];
+    return null;
+  }
+
+  function setMeta(meta, key, value) {
+    for (var i = 0; i < meta.length; i++) {
+      if (meta[i][0] === key) { meta[i][1] = value; return; }
+    }
+    meta.push([key, value]);
+  }
+
+  function parseList(v) {
+    if (!v) return [];
+    return v.replace(/^\[|\]$/g, "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function buildList(arr) {
+    return "[" + arr.join(", ") + "]";
+  }
+
+  function slugify(t) {
+    var s = t.trim().replace(/[\\\/:*?"<>|#\[\]{}]/g, "").replace(/\s+/g, "-");
+    return s || "untitled";
+  }
+
+  function nowStamp() {
+    var d = new Date();
+    var p = function (n) { return ("0" + n).slice(-2); };
+    return {
+      date: d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()),
+      time: d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " +
+        p(d.getHours()) + ":" + p(d.getMinutes()) + ":00 +0800"
+    };
+  }
+
+  /* ---------- 连接与列表 ---------- */
+
   function connect(saved) {
     token = ($("token").value || saved || "").trim();
     if (!token) { $("auth-status").textContent = "请先粘贴 Token。"; return; }
-    localStorage.setItem("gh_admin_token", token);
+    storageSet("gh_admin_token", token);
     $("auth-status").textContent = "连接中…";
     api(DIR + "?ref=" + BRANCH).then(function () {
       $("auth-status").innerHTML = '<span class="ok">已连接 ✓</span>';
@@ -152,48 +228,74 @@
     }).catch(function (e) { setStatus("加载失败：" + e.message, "err"); });
   }
 
-  var editingSha = null;
+  /* ---------- 编辑器 ---------- */
 
-  function openEditor(name, content, sha) {
-    editingSha = sha || null;
-    $("editor-title").textContent = sha ? "编辑：" + name : "新建文章";
+  function openNew() {
+    editingSha = null;
+    nameManuallyEdited = false;
+    var t = nowStamp();
+    $("editor-title").textContent = "新建文章";
+    $("f-title").value = "";
+    $("f-cats").value = "随笔";
+    $("f-tags").value = "";
+    $("f-name").value = t.date + "-new-post.md";
+    $("f-body").value = "从这里开始写正文……\n";
+    $("editor").hidden = false;
+    $("editor").scrollIntoView({ behavior: "smooth" });
+    $("f-title").focus();
+  }
+
+  function openEdit(name, meta, body, sha) {
+    editingSha = sha;
+    editingMetaPairs = meta;
+    nameManuallyEdited = true;
+    $("editor-title").textContent = "编辑：" + name;
+    $("f-title").value = (getMeta(meta, "title") || "").replace(/^"|"$/g, "");
+    $("f-cats").value = parseList(getMeta(meta, "categories")).join(", ");
+    $("f-tags").value = parseList(getMeta(meta, "tags")).join(", ");
     $("f-name").value = name;
-    $("f-body").value = content;
+    $("f-body").value = body;
     $("editor").hidden = false;
     $("editor").scrollIntoView({ behavior: "smooth" });
   }
 
-  function newPost() {
-    var d = new Date();
-    var y = d.getFullYear();
-    var m = ("0" + (d.getMonth() + 1)).slice(-2);
-    var day = ("0" + d.getDate()).slice(-2);
-    var name = y + "-" + m + "-" + day + "-new-post.md";
-    var tpl = "---\ntitle: 文章标题\ndate: " + y + "-" + m + "-" + day + " " +
-      ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":00 +0800\ncategories: [随笔]\ntags: []\n---\n\n从这里开始写正文……\n";
-    openEditor(name, tpl, null);
-  }
-
   function savePost() {
+    var title = $("f-title").value.trim();
     var name = $("f-name").value.trim();
-    var body = $("f-body").value;
+    var cats = $("f-cats").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    var tags = $("f-tags").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    var body = $("f-body").value.replace(/\s+$/, "\n");
+
+    if (!title) { setStatus("标题不能为空", "err"); return; }
     if (!name || !/^\d{4}-\d{2}-\d{2}-.+\.md$/.test(name)) {
       setStatus("文件名必须形如 2026-12-10-my-post.md", "err"); return;
     }
-    var action = editingSha ? "edit" : "create";
+
+    var meta = editingMetaPairs || [];
+    setMeta(meta, "title", '"' + title + '"');
+    if (!getMeta(meta, "date")) setMeta(meta, "date", '"' + nowStamp().time + '"');
+    setMeta(meta, "categories", buildList(cats.length ? cats : ["随笔"]));
+    setMeta(meta, "tags", buildList(tags));
+
+    var text = "---\n" + meta.map(function (p) { return p[0] + ": " + p[1]; }).join("\n") +
+      "\n---\n\n" + body;
+
     setStatus("提交中…");
     var payload = {
-      message: (action === "edit" ? "post: 编辑 " : "post: 新建 ") + name + "（管理后台）",
-      content: utf8ToB64(body),
+      message: (editingSha ? "post: 编辑 " : "post: 新建 ") + name + "（管理后台）",
+      content: utf8ToB64(text),
       branch: BRANCH
     };
     if (editingSha) payload.sha = editingSha;
     api(DIR + name, { method: "PUT", body: payload }).then(function () {
       setStatus("已提交 ✓ GitHub Actions 正在构建，约 2~3 分钟后上线。", "ok");
       $("editor").hidden = true;
+      editingMetaPairs = null;
       loadList();
     }).catch(function (e) { setStatus("保存失败：" + e.message, "err"); });
   }
+
+  var editingMetaPairs = null;
 
   function deletePost(name) {
     if (!confirm("确定删除 " + name + " ？删除后同样需要等待构建完成。")) return;
@@ -213,15 +315,24 @@
     setStatus("读取 " + name + " …");
     api(DIR + name + "?ref=" + BRANCH).then(function (meta) {
       setStatus("");
-      openEditor(name, b64ToUtf8(meta.content || ""), meta.sha);
+      var parsed = parseFront(b64ToUtf8(meta.content || ""));
+      openEdit(name, parsed.meta, parsed.body, meta.sha);
     }).catch(function (e) { setStatus("读取失败：" + e.message, "err"); });
   }
 
+  /* ---------- 事件 ---------- */
+
   $("save-token").addEventListener("click", function () { connect(null); });
-  $("btn-new").addEventListener("click", newPost);
+  $("btn-new").addEventListener("click", openNew);
   $("btn-refresh").addEventListener("click", loadList);
   $("btn-save").addEventListener("click", savePost);
-  $("btn-close-editor").addEventListener("click", function () { $("editor").hidden = true; });
+  $("btn-close-editor").addEventListener("click", function () { $("editor").hidden = true; editingMetaPairs = null; });
+  $("f-title").addEventListener("input", function () {
+    if (!nameManuallyEdited && !editingSha) {
+      $("f-name").value = nowStamp().date + "-" + slugify($("f-title").value) + ".md";
+    }
+  });
+  $("f-name").addEventListener("input", function () { nameManuallyEdited = true; });
   $("file-rows").addEventListener("click", function (ev) {
     var t = ev.target.closest("button");
     if (!t) return;
@@ -229,7 +340,7 @@
     if (t.dataset.del) deletePost(t.dataset.del);
   });
 
-  var saved = localStorage.getItem("gh_admin_token");
+  var saved = storageGet("gh_admin_token");
   if (saved) { $("token").value = saved; connect(saved); }
 })();
 </script>
