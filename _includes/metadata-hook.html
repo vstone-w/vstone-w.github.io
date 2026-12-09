@@ -353,6 +353,14 @@
     color: #d9dce0;
     letter-spacing: 2px;
   }
+
+  /* ---------- 正文表格：允许单元格换行，消除横向滚动条 ---------- */
+  /* 主题默认 td{white-space:nowrap} + table{overflow-x:auto}，日报长要点会撑破容器 */
+  #main-wrapper main table td,
+  #main-wrapper main table th {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
 </style>
 
 <!-- 在正文前插入几何 Banner：文章/标签页取页标题，首页（有文章列表）取站名+副标题 -->
