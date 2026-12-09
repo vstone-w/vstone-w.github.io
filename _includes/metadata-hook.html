@@ -13,7 +13,7 @@
 
   /* ---------- 桌面端（≥992px） ---------- */
   @media (min-width: 992px) {
-    /* 深色吸顶导航条：站名左 / 导航右 */
+    /* 深色吸顶导航条：站名左 / 导航右；宽屏时内容收进 1250px 居中容器，不贴屏幕边缘 */
     #sidebar {
       position: sticky !important;
       top: 0 !important;
@@ -22,7 +22,7 @@
       overflow: visible !important;
       flex-direction: row !important;
       align-items: center !important;
-      padding: 0 2rem !important;
+      padding: 0 max(2rem, calc((100% - 1250px) / 2)) !important;
       background: #26292e !important;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
       z-index: 1030;
