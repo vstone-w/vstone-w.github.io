@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>博客管理后台 | vstone-w</title>
+<style>
+  :root { --bar: #26292e; --line: #e3eaf2; --accent: #3d5a7a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f8fc; color: #24344d; }
+  header { background: var(--bar); color: #fff; padding: 0.9rem 2rem; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 1rem; }
+  header a { color: #9fc3e8; font-size: 0.85rem; font-weight: 400; text-decoration: none; }
+  main { max-width: 960px; margin: 1.5rem auto; padding: 0 1.2rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.2rem 1.4rem; margin-bottom: 1.2rem; }
+  label { display: block; font-size: 0.85rem; color: #647d9b; margin: 0.6rem 0 0.25rem; }
+  input[type=text], input[type=password], textarea {
+    width: 100%; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: 6px;
+    font-size: 0.95rem; font-family: inherit;
+  }
+  textarea { font-family: Consolas, "Courier New", monospace; line-height: 1.6; resize: vertical; }
+  button {
+    padding: 0.45rem 1rem; border: none; border-radius: 6px; cursor: pointer;
+    background: var(--accent); color: #fff; font-size: 0.9rem; font-family: inherit;
+  }
+  button:hover { filter: brightness(1.1); }
+  button.ghost { background: #e8eef6; color: var(--accent); }
+  button.danger { background: #b54848; }
+  .row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--line); }
+  td.ops { text-align: right; white-space: nowrap; }
+  td.ops button { margin-left: 0.4rem; padding: 0.25rem 0.7rem; font-size: 0.8rem; }
+  #status { margin-top: 0.8rem; font-size: 0.85rem; color: #647d9b; min-height: 1.2em; white-space: pre-line; }
+  .ok { color: #2e7d32; }
+  .err { color: #b54848; }
+  code { background: #eef3f9; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.85em; }
+</style>
+</head>
+<body>
+<header>
+  博客管理后台
+  <a href="https://vstone-w.github.io/" target="_blank">查看网站 ↗</a>
+</header>
+<main>
+  <section id="auth">
+    <b>第一步：连接 GitHub</b>
+    <label>粘贴 GitHub Token（Fine-grained PAT，需勾选本仓库的 <code>Contents: Read and write</code>；Token 只保存在本浏览器，不会上传到任何第三方）</label>
+    <div class="row">
+      <input type="password" id="token" placeholder="github_pat_… 或 ghp_…">
+      <button id="save-token">保存并连接</button>
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">去生成 Token ↗</a>
+    </div>
+    <div id="auth-status" style="margin-top:0.6rem;font-size:0.85rem;color:#647d9b;"></div>
+  </section>
+
+  <section id="workspace" hidden>
+    <b>文章列表（_posts/）</b>
+    <div class="row" style="margin:0.8rem 0;">
+      <button id="btn-new">＋ 新建文章</button>
+      <button id="btn-refresh" class="ghost">刷新列表</button>
+    </div>
+    <table>
+      <thead><tr><th>文件名</th><th>大小</th><th class="ops">操作</th></tr></thead>
+      <tbody id="file-rows"></tbody>
+    </table>
+    <div id="status"></div>
+  </section>
+
+  <section id="editor" hidden>
+    <b id="editor-title">编辑文章</b>
+    <label>文件名（必须形如 YYYY-MM-DD-名称.md，URL 会使用其中的“名称”）</label>
+    <input type="text" id="f-name">
+    <label>正文（Markdown，开头为 front matter）</label>
+    <textarea id="f-body" rows="22" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:0.8rem;">
+      <button id="btn-save">保存并发布</button>
+      <button id="btn-close-editor" class="ghost">取消</button>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var REPO = "vstone-w/vstone-w.github.io";
+  var API = "https://api.github.com/repos/" + REPO + "/contents/";
+  var BRANCH = "main";
+  var DIR = "_posts/";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var token = "";
+
+  function setStatus(msg, cls) {
+    var el = $("status");
+    el.textContent = msg;
+    el.className = cls || "";
+  }
+
+  function utf8ToB64(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+  function b64ToUtf8(str) {
+    return decodeURIComponent(escape(atob(str.replace(/\n/g, ""))));
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = {
+      "Authorization": "Bearer " + token,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+    if (opts.body && typeof opts.body !== "string") opts.body = JSON.stringify(opts.body);
+    return fetch(API + path, opts).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok) {
+          throw new Error((data && data.message) ? (res.status + " " + data.message) : ("HTTP " + res.status));
+        }
+        return data;
+      });
+    });
+  }
+
+  function connect(saved) {
+    token = ($("token").value || saved || "").trim();
+    if (!token) { $("auth-status").textContent = "请先粘贴 Token。"; return; }
+    localStorage.setItem("gh_admin_token", token);
+    $("auth-status").textContent = "连接中…";
+    api(DIR + "?ref=" + BRANCH).then(function () {
+      $("auth-status").innerHTML = '<span class="ok">已连接 ✓</span>';
+      $("workspace").hidden = false;
+      loadList();
+    }).catch(function (e) {
+      $("auth-status").innerHTML = '<span class="err">连接失败：' + e.message + "（请检查 Token 与仓库权限）</span>";
+    });
+  }
+
+  function loadList() {
+    setStatus("加载列表…");
+    api(DIR + "?ref=" + BRANCH).then(function (items) {
+      var rows = "";
+      items.filter(function (it) { return it.type === "file" && /\.md$/.test(it.name); })
+        .sort(function (a, b) { return a.name < b.name ? 1 : -1; })
+        .forEach(function (it) {
+          rows += "<tr><td>" + it.name + "</td><td>" + Math.max(1, Math.round(it.size / 102.4) / 10) + " KB</td>" +
+            '<td class="ops">' +
+            '<button class="ghost" data-edit="' + it.name + '">编辑</button>' +
+            '<button class="danger" data-del="' + it.name + '">删除</button></td></tr>';
+        });
+      $("file-rows").innerHTML = rows || '<tr><td colspan="3">还没有文章</td></tr>';
+      setStatus("");
+    }).catch(function (e) { setStatus("加载失败：" + e.message, "err"); });
+  }
+
+  var editingSha = null;
+
+  function openEditor(name, content, sha) {
+    editingSha = sha || null;
+    $("editor-title").textContent = sha ? "编辑：" + name : "新建文章";
+    $("f-name").value = name;
+    $("f-body").value = content;
+    $("editor").hidden = false;
+    $("editor").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function newPost() {
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = ("0" + (d.getMonth() + 1)).slice(-2);
+    var day = ("0" + d.getDate()).slice(-2);
+    var name = y + "-" + m + "-" + day + "-new-post.md";
+    var tpl = "---\ntitle: 文章标题\ndate: " + y + "-" + m + "-" + day + " " +
+      ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":00 +0800\ncategories: [随笔]\ntags: []\n---\n\n从这里开始写正文……\n";
+    openEditor(name, tpl, null);
+  }
+
+  function savePost() {
+    var name = $("f-name").value.trim();
+    var body = $("f-body").value;
+    if (!name || !/^\d{4}-\d{2}-\d{2}-.+\.md$/.test(name)) {
+      setStatus("文件名必须形如 2026-12-10-my-post.md", "err"); return;
+    }
+    var action = editingSha ? "edit" : "create";
+    setStatus("提交中…");
+    var payload = {
+      message: (action === "edit" ? "post: 编辑 " : "post: 新建 ") + name + "（管理后台）",
+      content: utf8ToB64(body),
+      branch: BRANCH
+    };
+    if (editingSha) payload.sha = editingSha;
+    api(DIR + name, { method: "PUT", body: payload }).then(function () {
+      setStatus("已提交 ✓ GitHub Actions 正在构建，约 2~3 分钟后上线。", "ok");
+      $("editor").hidden = true;
+      loadList();
+    }).catch(function (e) { setStatus("保存失败：" + e.message, "err"); });
+  }
+
+  function deletePost(name) {
+    if (!confirm("确定删除 " + name + " ？删除后同样需要等待构建完成。")) return;
+    setStatus("删除中…");
+    api(DIR + name + "?ref=" + BRANCH).then(function (meta) {
+      return api(DIR + name, {
+        method: "DELETE",
+        body: { message: "post: 删除 " + name + "（管理后台）", sha: meta.sha, branch: BRANCH }
+      });
+    }).then(function () {
+      setStatus("已删除 ✓ GitHub Actions 正在构建，约 2~3 分钟后生效。", "ok");
+      loadList();
+    }).catch(function (e) { setStatus("删除失败：" + e.message, "err"); });
+  }
+
+  function editPost(name) {
+    setStatus("读取 " + name + " …");
+    api(DIR + name + "?ref=" + BRANCH).then(function (meta) {
+      setStatus("");
+      openEditor(name, b64ToUtf8(meta.content || ""), meta.sha);
+    }).catch(function (e) { setStatus("读取失败：" + e.message, "err"); });
+  }
+
+  $("save-token").addEventListener("click", function () { connect(null); });
+  $("btn-new").addEventListener("click", newPost);
+  $("btn-refresh").addEventListener("click", loadList);
+  $("btn-save").addEventListener("click", savePost);
+  $("btn-close-editor").addEventListener("click", function () { $("editor").hidden = true; });
+  $("file-rows").addEventListener("click", function (ev) {
+    var t = ev.target.closest("button");
+    if (!t) return;
+    if (t.dataset.edit) editPost(t.dataset.edit);
+    if (t.dataset.del) deletePost(t.dataset.del);
+  });
+
+  var saved = localStorage.getItem("gh_admin_token");
+  if (saved) { $("token").value = saved; connect(saved); }
+})();
+</script>
+</body>
+</html>
