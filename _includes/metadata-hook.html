@@ -109,9 +109,19 @@
       font-size: 0.86rem;
     }
 
-    /* 顶栏行：隐藏面包屑，仅保留右侧搜索框 */
+    /* 顶栏行：隐藏面包屑，搜索框推到右侧，去边框底色 */
     #topbar-wrapper #breadcrumb {
       display: none !important;
+    }
+
+    #topbar {
+      justify-content: flex-end !important;
+    }
+
+    #topbar-wrapper {
+      background: transparent !important;
+      border-bottom: none !important;
+      box-shadow: none !important;
     }
 
     /* 文章流保持极简：无卡片边框阴影 */
