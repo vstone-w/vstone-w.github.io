@@ -180,7 +180,12 @@
     var t = document.createElement("h1");
     t.className = "nx-hero-title";
     if (h1) {
-      t.textContent = h1.textContent.trim();
+      // 标签/分类页的 h1 形如 “meta 1”（名称 + 计数徽章），只取名称文本
+      var firstText =
+        h1.firstChild && h1.firstChild.nodeType === 3
+          ? h1.firstChild.textContent
+          : h1.textContent;
+      t.textContent = firstText.trim() || h1.textContent.trim();
       h1.style.display = "none";
     } else {
       t.textContent = "vstone-w 的博客";
