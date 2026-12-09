@@ -219,18 +219,29 @@
       background: linear-gradient(135deg, #f59e0b, #fbbf24);
     }
 
+    main .card.categories .card-header > span:first-child {
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.5rem !important;
+      white-space: nowrap;
+      margin: 0 !important;
+    }
+
     main .card.categories .card-header a {
       font-size: 1.06rem !important;
       font-weight: 600 !important;
+      white-space: nowrap;
     }
 
-    /* 文章数 → 小徽章 */
+    /* 文章数 → 小徽章（不折行） */
     main .card.categories .card-header .text-muted.small {
       background: #eef3f9;
       color: #46617f !important;
       border-radius: 999px;
       padding: 0.1rem 0.6rem;
       font-size: 0.78rem !important;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     main .card.categories .category-trigger i {
