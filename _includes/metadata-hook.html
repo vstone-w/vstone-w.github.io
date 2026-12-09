@@ -75,13 +75,15 @@
     }
 
     #sidebar .nav-link {
-      padding: 0 !important;
+      padding: 0.12rem 0.15rem !important;
       font-size: 0.95rem !important;
       text-transform: none !important;
       letter-spacing: normal !important;
       color: #e8eaed !important;
       background: none !important;
       border-radius: 0 !important;
+      /* 所有导航项预留同样的下划线空间，激活项只变色，保证文字基线对齐 */
+      border-bottom: 2px solid transparent;
     }
 
     #sidebar .nav-item.active .nav-link {
