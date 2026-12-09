@@ -184,13 +184,22 @@
       box-shadow: none !important;
     }
 
-    /* 文章流保持极简：无卡片边框阴影 */
-    #main-wrapper .card,
+    /* 文章流保持极简：无卡片边框阴影（分类页大卡片豁免，见下方规则） */
+    #main-wrapper .card:not(.categories),
     #main-wrapper a.post-preview {
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
       border-radius: 0 !important;
+    }
+
+    /* 分类页大卡片：白底 + 投影（豁免上面的拍平规则） */
+    #main-wrapper .card.categories {
+      background: #ffffff !important;
+      border: 1px solid rgba(28, 42, 68, 0.08) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 4px 20px rgba(30, 50, 110, 0.13) !important;
+      margin: 0 !important;
     }
 
     /* ---------- 分类页：Z.ai 风大块白卡片 ---------- */
