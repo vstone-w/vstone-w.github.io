@@ -6,6 +6,12 @@
     --bs-body-bg: #e9f1fa;
   }
 
+  /* 主题在 body 级重新定义了背景变量，这里直接上色 */
+  html[data-bs-theme="light"] body {
+    --bs-body-bg: #e9f1fa;
+    background-color: #e9f1fa;
+  }
+
   /* ---------- 桌面端（≥992px） ---------- */
   @media (min-width: 992px) {
     /* 顶部横幅：与正文同一条 760px 居中窄栏 */
