@@ -251,6 +251,17 @@
     /* 时间线行（归档/分类/标签列表）：标题-虚线-日期 按文字基线对齐 */
     #main-wrapper main ul.content li.d-flex {
       align-items: baseline !important;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    #main-wrapper main ul.content li.d-flex:hover {
+      background: #f0f6fc;
+    }
+
+    /* 圆点符号改为行内垂直居中，不再掉到基线以下 */
+    #main-wrapper main ul.content li.d-flex::before {
+      align-self: center !important;
     }
 
     #main-wrapper main ul.content li.d-flex .dash {
