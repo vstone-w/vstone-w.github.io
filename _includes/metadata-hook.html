@@ -193,29 +193,42 @@
       border-radius: 0 !important;
     }
 
-    /* ---------- 分类页：卡片网格 ---------- */
+    /* ---------- 分类页：大块玻璃浮动卡片 ---------- */
     main div.content:has(> .card.categories) {
       display: grid !important;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+
+    /* 衬底：柔和彩色光斑，衬托磨砂玻璃卡片 */
+    #main-wrapper main:has(.card.categories) {
+      background:
+        radial-gradient(620px 320px at 12% 8%, rgba(99, 102, 241, 0.16), transparent 62%),
+        radial-gradient(520px 300px at 88% 92%, rgba(16, 185, 129, 0.13), transparent 62%),
+        radial-gradient(460px 280px at 72% 16%, rgba(244, 63, 94, 0.10), transparent 62%);
+      border-radius: 16px;
     }
 
     main .card.categories {
-      border: 1px solid #dfe9f3 !important;
-      border-radius: 10px !important;
-      background: #fff !important;
-      box-shadow: 0 1px 3px rgba(30, 60, 120, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.6) !important;
+      border-radius: 16px !important;
+      background: rgba(255, 255, 255, 0.55) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+      backdrop-filter: blur(14px) saturate(1.2);
+      box-shadow: 0 8px 28px rgba(30, 60, 120, 0.1) !important;
       margin: 0 !important;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease,
+        background 0.25s ease;
     }
 
     main .card.categories:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 16px rgba(30, 60, 120, 0.12) !important;
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.78) !important;
+      box-shadow: 0 16px 36px rgba(30, 60, 120, 0.16) !important;
     }
 
     main .card.categories .card-header {
-      padding: 1.05rem 1.15rem !important;
+      padding: 1.4rem 1.3rem !important;
       background: none !important;
       border: none !important;
       align-items: center !important;
@@ -223,13 +236,14 @@
 
     /* 文件夹图标 → 彩色圆角方块，每类一个配色 */
     main .card.categories .far.fa-folder {
-      width: 2.5rem !important;
-      height: 2.5rem !important;
-      line-height: 2.5rem !important;
+      width: 2.8rem !important;
+      height: 2.8rem !important;
+      line-height: 2.8rem !important;
       text-align: center;
-      border-radius: 9px;
-      font-size: 1.05rem;
+      border-radius: 12px;
+      font-size: 1.15rem;
       color: #fff !important;
+      box-shadow: 0 4px 10px rgba(30, 60, 120, 0.18);
     }
 
     main .card.categories:nth-of-type(4n + 1) .far.fa-folder {
