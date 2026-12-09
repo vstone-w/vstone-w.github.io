@@ -339,6 +339,17 @@
 <!-- 在正文前插入几何 Banner：文章/标签页取页标题，首页（有文章列表）取站名+副标题 -->
 <!-- 注意：Jekyll 的 compress 布局会把内联脚本压成一行，脚本内禁用 // 行注释 -->
 <script>
+  window.__favGet = function () {
+    try { return JSON.parse(localStorage.getItem("blog_favorites") || "[]"); }
+    catch (e) { return []; }
+  };
+  window.__favSet = function (l) {
+    try { localStorage.setItem("blog_favorites", JSON.stringify(l)); } catch (e) {}
+  };
+  window.__favHas = function (u) {
+    return window.__favGet().some(function (x) { return x.u === u; });
+  };
+
   document.addEventListener("DOMContentLoaded", function () {
     var main = document.getElementById("main-wrapper");
     if (!main || document.getElementById("nx-hero")) return;
@@ -348,18 +359,88 @@
     hero.id = "nx-hero";
     var t = document.createElement("h1");
     t.className = "nx-hero-title";
+    var siteTitle = "vstone-w 的博客";
     if (h1) {
       /* 页面标题取 document.title 的第一段（标签/分类页自动去掉计数徽章文本） */
       t.textContent = document.title.split("|")[0].trim();
       h1.style.display = "none";
     } else {
-      t.textContent = "vstone-w 的博客";
-      var sub = document.createElement("span");
-      sub.className = "nx-hero-sub";
-      sub.textContent = "深度学习 · LLM 推理 · 系统编程";
-      t.appendChild(sub);
+      /* 标签页（关于/收藏夹等）优先用其页名 */
+      var tbText = (document.getElementById("topbar-title") || {}).textContent || "";
+      tbText = tbText.trim();
+      if (tbText && tbText !== siteTitle) {
+        t.textContent = tbText;
+      } else {
+        t.textContent = siteTitle;
+        var sub = document.createElement("span");
+        sub.className = "nx-hero-sub";
+        sub.textContent = "深度学习 · LLM 推理 · 系统编程";
+        t.appendChild(sub);
+      }
     }
     hero.appendChild(t);
     document.body.insertBefore(hero, main);
+
+    /* 文章页：注入收藏按钮 */
+    var meta = main.querySelector("main .post-meta");
+    if (meta && !document.getElementById("fav-btn")) {
+      var u = location.pathname;
+      var postTitle = document.title.split("|")[0].trim();
+      var btn = document.createElement("button");
+      btn.id = "fav-btn";
+      btn.type = "button";
+      var paint = function () {
+        var on = window.__favHas(u);
+        btn.className = on ? "fav-on" : "";
+        btn.innerHTML = '<i class="' + (on ? "fas" : "far") + ' fa-star"></i> ' + (on ? "已收藏" : "收藏");
+      };
+      btn.addEventListener("click", function () {
+        var list = window.__favGet();
+        if (window.__favHas(u)) {
+          window.__favSet(list.filter(function (x) { return x.u !== u; }));
+        } else {
+          list.push({ u: u, t: postTitle, d: new Date().toISOString().slice(0, 10) });
+          window.__favSet(list);
+        }
+        paint();
+      });
+      paint();
+      meta.appendChild(btn);
+    }
   });
 </script>
+
+<style>
+  /* 文章页收藏按钮 */
+  #fav-btn {
+    margin-top: 0.9rem;
+    padding: 0.32rem 0.95rem;
+    font-size: 0.85rem;
+    font-family: inherit;
+    border: 1px solid #d5e3f0;
+    border-radius: 999px;
+    background: #f4f8fc;
+    color: #3d5a7a;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  #fav-btn:hover {
+    background: #e6f0fa;
+    border-color: #b9cfe4;
+  }
+
+  #fav-btn.fav-on {
+    background: #fff7e0;
+    border-color: #f0d48a;
+    color: #9a7b1e;
+  }
+
+  #fav-btn.fav-on i {
+    color: #f5b800;
+  }
+
+  #fav-btn i {
+    margin-right: 0.3rem;
+  }
+</style>
