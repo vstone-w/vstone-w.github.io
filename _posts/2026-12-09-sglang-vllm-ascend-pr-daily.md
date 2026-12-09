@@ -10,7 +10,7 @@ tags: [sglang, vllm-ascend, DeepSeek, 每日追踪]
 > 新提出 PR **510** 条（sglang 320 / vllm-ascend 190），合入 PR **162** 条（sglang 89 / vllm-ascend 73）。
 > 其中 **DeepSeek 相关 61 条**（新提出 37 / 合入 24）。数据来自 GitHub API 实时抓取；🆕=新提出，✅=已合入，🚧=草稿（draft）。
 
-**当日焦点**
+#### 当日焦点
 
 - sglang：DeepSeek-V4.1 生态大爆发——SM80（A100/A800）索引器与 mHC 内核融合合入，AMD gfx950 上 DSA/MLA 内核链持续提速，多个 DSpark/MTP 相关新 PR 排队；公共侧 HiCache/Mooncake direct linker 与 Weight Cache VMM 热交换系列值得跟踪。
 - vllm-ascend：DeepSeek V4.1 Flash 成为主战场（prefill 重叠、INT8 MLA KV cache、MegaMHC），PCP（Prefill Context Parallel）一口气向 FA3 GQA / CANN FlashAttn / split-Q MLA / FlashMLA 四条注意力路径铺开，KV Pool/MemCache layerwise 是最密集的公共方向。
@@ -19,21 +19,21 @@ tags: [sglang, vllm-ascend, DeepSeek, 每日追踪]
 
 ### A. DeepSeek 相关
 
-**已合入（15）**
+#### 已合入（15）
 
-内核与性能（NVIDIA）：
+#### 内核与性能（NVIDIA）：
 
 - ✅ [#54322](https://github.com/sgl-project/sglang/pull/54322) **[SM80] deepseek_v4：索引器 head scores 融合为单 kernel**——SM80 没有 DeepGEMM prefill 路径，原先每个 prefill chunk 读写约 1 GiB 中间张量并多次 launch，现消除中间物（@syang-genai）
 - ✅ [#54279](https://github.com/sgl-project/sglang/pull/54279) **[SM80] deepseek_v4：decode 侧 mHC post + combine + RMSNorm 三次 launch 融合为一次**（原先该融合仅限 Blackwell）（@syang-genai）
 - ✅ [#54069](https://github.com/sgl-project/sglang/pull/54069) **[B200] moe：DeepSeek-V3/R1 与 Qwen3-MoE 的 Triton 3.8.0 TMA FP8 block-quant MoE 配置**——不动权重布局、不加显存（@jiayaozhang）
 - ✅ [#56022](https://github.com/sgl-project/sglang/pull/56022) moe：DeepSeekV3 路由在 FlashInfer TRT-LLM FP8 per-tensor 路径保留 **FP32 router logits**，避免 BF16 cast 导致相近分数专家选择漂移（@leejnau）
 
-KV 共享 / MTP：
+#### KV 共享 / MTP：
 
 - ✅ [#54621](https://github.com/sgl-project/sglang/pull/54621) mem_cache：混合 linker assembler 支持 **MTP draft pools** 与 state-slot admission 预算——Supernode L1 KV Sharing 大型拆分系列的一环，落地打包 MTP draft KV / Mamba / DSA indexer 装配（@hzh0425）
 - ✅ [#50272](https://github.com/sgl-project/sglang/pull/50272) DSV4：prefill-graph DP vote 统计折叠 encoder-SWA replay rows（@zijiexia）
 
-AMD / gfx950 DSA·MLA 系列（8 条合入）：
+#### AMD / gfx950 DSA·MLA 系列（8 条合入）：
 
 - ✅ [#55520](https://github.com/sgl-project/sglang/pull/55520) dsa：Triton 3.9 上 DCP 稀疏 MLA decode 改两级 pipeline，绕过 gfx950 链式 MFMA 编译器 bug（@yctseng0211）
 - ✅ [#53054](https://github.com/sgl-project/sglang/pull/53054) attention：DSpark（MLA+TP）CUDA-graph verify 的 custom_mask None 防护（@tnguyeng）
@@ -46,9 +46,9 @@ AMD / gfx950 DSA·MLA 系列（8 条合入）：
 
 文档：✅ [#56062](https://github.com/sgl-project/sglang/pull/56062) 为 DeepSeek-V4.1-Flash-1017（原生 FP4）补上 Vera Rubin（4× VR200 单节点）部署配方（@June24-Wu）
 
-**新提出（25）**
+#### 新提出（25）
 
-亮点特性：
+#### 亮点特性：
 
 - 🆕 [#56372](https://github.com/sgl-project/sglang/pull/56372) **[H200] deepseek-v4.1：开箱即用的 SM90 DSpark 服务** + session-sticky DP 路由 + mHC/ConfidenceHead 融合（@jxz-xx）
 - 🚧 [#56437](https://github.com/sgl-project/sglang/pull/56437) deepseek-v4.1：在支持的平台上**默认开启 encoder SWA bounded replay**（@Oasis-Git）
@@ -57,7 +57,7 @@ AMD / gfx950 DSA·MLA 系列（8 条合入）：
 - 🆕 [#56388](https://github.com/sgl-project/sglang/pull/56388) [AMD] deepseek-v4.1：attention DP 下按 live rows 构建 HIP prefill graph replay metadata（@amd-pedghazi）
 - 🚧 [#56391](https://github.com/sgl-project/sglang/pull/56391) [AMD] deepseek-v4.1：HIP decoder tail 采用 Mega-mHC 的 seam 选择（@amd-pedghazi）
 
-DSA / MLA 内核与正确性：
+#### DSA / MLA 内核与正确性：
 
 - 🆕 [#56450](https://github.com/sgl-project/sglang/pull/56450) dsa：prefill lite top-k 只在本 rank 的 ShardQ rows 上打分（@kpham-sgl）
 - 🆕 [#56446](https://github.com/sgl-project/sglang/pull/56446) [AMD] dsa/mla：gfx950 dsa_pre/merged MLA front、fused index-K/KV store、64-bit 稀疏 MLA、KDA replay 折叠与 HIP RoPE（@kevin-mii）
@@ -71,12 +71,12 @@ DSA / MLA 内核与正确性：
 - 🚧 [#56327](https://github.com/sgl-project/sglang/pull/56327) attention：DSA indexer 不再经过 Q-LoRA（@YeBug）
 - 🆕 [#56423](https://github.com/sgl-project/sglang/pull/56423) dsa：out-of-tree 平台跳过 in-tree CUDA/ROCm kernel 规则（@hmalgewatta）
 
-DSA 生态外溢（GLM 也用 DSA）：
+#### DSA 生态外溢（GLM 也用 DSA）：
 
 - 🆕 [#56204](https://github.com/sgl-project/sglang/pull/56204) glm-5.3-flash：TRT-LLM MHA draft 下保持 DSA page size（@phphlio1）
 - 🚧 [#56259](https://github.com/sgl-project/sglang/pull/56259) / 🚧 [#56257](https://github.com/sgl-project/sglang/pull/56257) [AMD] GLM-5.3-Flash：DSA k-pool split top-k（长上下文 MTP target verify）/ target-verify 稀疏注意力单次 launch 打包（@chushic）
 
-其他：
+#### 其他：
 
 - 🆕 [#56422](https://github.com/sgl-project/sglang/pull/56422) deepseek_vl2：identity projector 初始化 self.layers（修复）（@aditya3799）
 - 🚧 [#56176](https://github.com/sgl-project/sglang/pull/56176) deepseek_ocr：SAM global-block relative-position attention 融合（@ychu824）
@@ -86,15 +86,15 @@ DSA 生态外溢（GLM 也用 DSA）：
 
 ### B. 公共模块重构 / 特性
 
-**已合入（精选）**
+#### 已合入（精选）
 
-调度与会话：
+#### 调度与会话：
 
 - ✅ [#53218](https://github.com/sgl-project/sglang/pull/53218) scheduler：min-free-slots 阈值与 admission cap 对齐（@thanhhao98）
 - ✅ [#51644](https://github.com/sgl-project/sglang/pull/51644) scheduler：bounded-LPM gate prefix 比转向量化（@lkhun9311）
 - ✅ [#56245](https://github.com/sgl-project/sglang/pull/56245) session：spec decoding 下从 tracked state 恢复流式 turn（@hnyls2002）
 
-KV 缓存 / HiCache / 内存池：
+#### KV 缓存 / HiCache / 内存池：
 
 - ✅ [#56368](https://github.com/sgl-project/sglang/pull/56368) mem_cache：reservation 阶段按原始 prompt 长度给 window bound 定价（@ch-wan）
 - ✅ [#56009](https://github.com/sgl-project/sglang/pull/56009) mem_cache：decode window rows 以 retirement 保留量为界（@ch-wan）
@@ -102,35 +102,35 @@ KV 缓存 / HiCache / 内存池：
 - ✅ [#48600](https://github.com/sgl-project/sglang/pull/48600) [Intel] HiCache：XPU 统一内存 HiCache 支持（@kpjeeja）
 - ✅ [#55384](https://github.com/sgl-project/sglang/pull/55384) kv-shard：请求释放时传递 row 的 rotation base（@Shunkangz）
 
-Attention backend：
+#### Attention backend：
 
 - ✅ [#56160](https://github.com/sgl-project/sglang/pull/56160) / [#56157](https://github.com/sgl-project/sglang/pull/56157) / [#56015](https://github.com/sgl-project/sglang/pull/56015) linear-attn：FlashInfer KDA verify kernel 连续 q/k/v、fused-accept scratch 按 request row 键控、padded verify 条目隔离——KDA 路径三连修（@ch-wan）
 - ✅ [#55443](https://github.com/sgl-project/sglang/pull/55443) [NVIDIA] qsa：SM90 稀疏 decode 走 FA3 paged attention（直接复用 KV pool）（@huaiyu-jiang）
 - ✅ [#55377](https://github.com/sgl-project/sglang/pull/55377) [NVIDIA] qsa：SM120 稀疏 GQA prefill（@yz-wqf）
 
-投机解码：
+#### 投机解码：
 
 - ✅ [#55374](https://github.com/sgl-project/sglang/pull/55374) dflash：DFlash2 draft 候选限制在 --speculative-token-map（@yz-wqf）
 - ✅ [#53205](https://github.com/sgl-project/sglang/pull/53205) nemotron_h：FlashInfer 上 Mamba2 层 ReplaySSM spec verify（@Qiaolin-Yu）
 - ✅ [#42688](https://github.com/sgl-project/sglang/pull/42688) GDN：checkpoint 运算前屏蔽未使用的 ReplaySSM history（@aurickq）
 
-并行 / 通信 / PD 分离：
+#### 并行 / 通信 / PD 分离：
 
 - ✅ [#55669](https://github.com/sgl-project/sglang/pull/55669) custom-all-reduce：重调 SM90（H200）CARv2 表并启用 2shot_push（@zcnrex）
 - ✅ [#55237](https://github.com/sgl-project/sglang/pull/55237) disaggregation：prefill bootstrap 路由使用 dispatch DP rank（@dlal-sgl）
 
-权重 / checkpoint：
+#### 权重 / checkpoint：
 
 - ✅ [#45769](https://github.com/sgl-project/sglang/pull/45769) checkpoint：prepare/status/restore 路由管理 checkpoint 生命周期（@galletas1712）
 - ✅ [#53081](https://github.com/sgl-project/sglang/pull/53081) WeightCache：权重快照协议、schema 与配置定义（标签 deepseek/npu）（@Shunkangz）
 - ✅ [#52696](https://github.com/sgl-project/sglang/pull/52696) deterministic：SM107 上 MXFP8 dense 路径 batch-invariant（FlashInfer batch-invariant quantizer/GEMM）（@bkryu）
 
-量化 / kernel：
+#### 量化 / kernel：
 
 - ✅ [#55373](https://github.com/sgl-project/sglang/pull/55373) [NVIDIA] moe：SM120 NVFP4 Marlin MoE 融合（2..8 token verify）（@yz-wqf）
 - ✅ [#55372](https://github.com/sgl-project/sglang/pull/55372) [NVIDIA] gemm：SM120 低 M 投影 PDL BF16 GEMV（@yz-wqf）
 
-重构 / 其他：
+#### 重构 / 其他：
 
 - ✅ [#56117](https://github.com/sgl-project/sglang/pull/56117) gdn：use_state_pool 拆为 per-use 条件（@hnyls2002）
 - ✅ [#56126](https://github.com/sgl-project/sglang/pull/56126) kernel_plugins：Kimi K3.1 DFlash runtime binding 补 round 方法（@Oasis-Git）
@@ -138,14 +138,14 @@ Attention backend：
 - ✅ [#51065](https://github.com/sgl-project/sglang/pull/51065) ple：PLE host 表改用透明大页（@YAMY1234）
 - ✅ [#54346](https://github.com/sgl-project/sglang/pull/54346) beam-search：去掉 trie 的更快 beam search（@lauthu）
 
-**新提出（精选）**
+#### 新提出（精选）
 
-服务端可用性：
+#### 服务端可用性：
 
 - 🆕 [#56188](https://github.com/sgl-project/sglang/pull/56188) srt：**优雅 sleep mode**——in-flight 排空 + HTTP 503 准入门控（@yafeiaa）
 - 🚧 [#56147](https://github.com/sgl-project/sglang/pull/56147) entrypoints：/metrics 移出事件循环（@zijiexia）
 
-Weight Cache / 权重热交换系列（draft，成体系，值得跟踪）：
+#### Weight Cache / 权重热交换系列（draft，成体系，值得跟踪）：
 
 - 🚧 [#56386](https://github.com/sgl-project/sglang/pull/56386) 跨 stage world-atomic VMM 热交换 + Sleep/Wake + PP>1 serving 锁（@zanes-ops）
 - 🚧 [#56367](https://github.com/sgl-project/sglang/pull/56367) DP-attention 本地控制广播下的 VMM hot-swap、Sleep/Wake、动态 EPLB（@zanes-ops）
@@ -153,7 +153,7 @@ Weight Cache / 权重热交换系列（draft，成体系，值得跟踪）：
 - 🚧 [#56228](https://github.com/sgl-project/sglang/pull/56228) CuTe-DSL/DCP q_rep 原位刷新 + changed-only 标量 ops 热交换（@zanes-ops）
 - 🆕 [#56458](https://github.com/sgl-project/sglang/pull/56458) weight-sync：/pull_weights 指向不同 stream 时重置 host-local checkpoint（@yueming-yuan）
 
-PD 分离 / Mooncake / HiCache：
+#### PD 分离 / Mooncake / HiCache：
 
 - 🆕 [#56237](https://github.com/sgl-project/sglang/pull/56237) dwdp：支持 --pp-size > 1 与 dense-only PP stage（@shangrilar）
 - 🆕 [#56271](https://github.com/sgl-project/sglang/pull/56271) disaggregation：prefill 完成后重新选择 decode DP rank（@zijiexia）
@@ -162,7 +162,7 @@ PD 分离 / Mooncake / HiCache：
 - 🚧 [#56298](https://github.com/sgl-project/sglang/pull/56298) scheduler：HiCache opt-in 分离 prefill 准入（@jimmy-yilong-li）
 - 🆕 [#56252](https://github.com/sgl-project/sglang/pull/56252) hicache：page-unified direct-linker 的 GPU 页 staging（@Shunkangz）
 
-投机解码：
+#### 投机解码：
 
 - 🆕 [#56294](https://github.com/sgl-project/sglang/pull/56294) speculative：**分布感知自适应切换策略**（opt-in）（@baichui2）
 - 🆕 [#56290](https://github.com/sgl-project/sglang/pull/56290) dspark：从 ragged verify CUDA graphs 自动生成 SPS cost table（@xuhuan51）
@@ -172,14 +172,14 @@ PD 分离 / Mooncake / HiCache：
 - 🆕 [#56441](https://github.com/sgl-project/sglang/pull/56441) dflash：在线 NVFP4 Marlin / FP8 draft lm_head 量化（@Kh4L）
 - 🆕 [#56417](https://github.com/sgl-project/sglang/pull/56417) sampling：投机验证采样支持 watermark（@neilkg）
 
-QSA / attention backend 新系列：
+#### QSA / attention backend 新系列：
 
 - 🆕 [#56398](https://github.com/sgl-project/sglang/pull/56398) qsa：HiSparseGlobalLRUBuffer 接入 QwenSparseAttnBackend 与 QSATokenToKVPool（@Kh4L）
 - 🆕 [#56305](https://github.com/sgl-project/sglang/pull/56305) qsa：Ada（SM89）Triton QSA MQA prefill/decode kernels（@Lidarker）
 - 🆕 [#56426](https://github.com/sgl-project/sglang/pull/56426) [NVIDIA] attention：SM120 tile-union BF16 稀疏 GQA prefill（QSA）（@Kwizii）
 - 🆕 [#56286](https://github.com/sgl-project/sglang/pull/56286) attention：pre-Hopper QSA decode 路由到 Triton（@Woody-Hu）
 
-调度 / 内存：
+#### 调度 / 内存：
 
 - 🆕 [#56407](https://github.com/sgl-project/sglang/pull/56407) scheduler：retract 暂停时驱逐未锁定的 RadixCache KV（@zhixingchen0629）
 - 🆕 [#56430](https://github.com/sgl-project/sglang/pull/56430) scheduler：全缓存 block-bidirectional prefill 免 forward 完成（@dini-decagon）
@@ -189,7 +189,7 @@ QSA / attention backend 新系列：
 - 🆕 [#56424](https://github.com/sgl-project/sglang/pull/56424) mem_cache：Mamba state 保持在下一 turn 恢复点（配套 #56425 模板探测）（@QasimKhan5x）
 - 🆕 session 稳定性系列（@hnyls2002）：[#56449](https://github.com/sgl-project/sglang/pull/56449) 空闲流式会话回收、[#56442](https://github.com/sgl-project/sglang/pull/56442) spec turn 未写 bonus-token KV 隔离、[#56427](https://github.com/sgl-project/sglang/pull/56427) 跨 LoRA/缓存盐读取防护、[#56353](https://github.com/sgl-project/sglang/pull/56353) retract 流式 turn 保活、[#56351](https://github.com/sgl-project/sglang/pull/56351) 缓存节点查询应答
 
-CUDA graph / autotune / 量化 / 加载：
+#### CUDA graph / autotune / 量化 / 加载：
 
 - 🆕 [#56316](https://github.com/sgl-project/sglang/pull/56316) cuda_graph：初始化时预捕获 MetadataGlueGraph 并预上传完整 CUDA graphs（@weireweire）
 - 🆕 [#56309](https://github.com/sgl-project/sglang/pull/56309) cuda-graph：<20 GiB 显存 GPU 的 decode graph 上限默认提到 64（@Sal1y4）
@@ -201,7 +201,7 @@ CUDA graph / autotune / 量化 / 加载：
 - 🚧 [#56148](https://github.com/sgl-project/sglang/pull/56148) torch_symm_mem：all-reduce 大小上限 + two-shot 开关（@zijiexia）
 - 🆕 [#56217](https://github.com/sgl-project/sglang/pull/56217) pp：EagleDraftInput 张量跨 pipeline stage 通用中继（@shangrilar）
 
-服务端 / 观测 / 重构：
+#### 服务端 / 观测 / 重构：
 
 - 🆕 [#56314](https://github.com/sgl-project/sglang/pull/56314) tokenizer_manager：logprob token id 无法反解码时不再崩溃 server（@renning22）
 - 🆕 [#56318](https://github.com/sgl-project/sglang/pull/56318) observability：防并发 tokenizer worker 破坏 metrics JSONL（@the0cp）
@@ -224,7 +224,7 @@ CUDA graph / autotune / 量化 / 加载：
 
 ### A. DeepSeek 相关
 
-**已合入（9）**
+#### 已合入（9）
 
 - ✅ [#25181](https://github.com/vllm-project/vllm-ascend/pull/25181) **恢复 A5 构建，MegaMHC 改为从外部 DeepGEMM 加载**——DeepSeek V4.1 合格层在 A5 上启用 MegaMHC；DeepGEMM-Ascend / DeepSelect / FlashMLA 将由共享构建仓库发每日 wheel 供消费（@linfeng-yuan）
 - ✅ [#24437](https://github.com/vllm-project/vllm-ascend/pull/24437) **[A3] DeepSeek V4.1 PCP SWA KV AllGather 重叠**——辅助流上提前发起 AllGather，与主流 wq_b 投影重叠，再回填 SWA cache（@li1how）
@@ -234,7 +234,7 @@ CUDA graph / autotune / 量化 / 加载：
 - ✅ [#25033](https://github.com/vllm-project/vllm-ascend/pull/25033) 修复 vLLM main pin 下 hybrid MTP lookahead UT（pcp_world_size 构造参数变化）（@li1how）
 - ✅ [#24733](https://github.com/vllm-project/vllm-ascend/pull/24733) / [#24734](https://github.com/vllm-project/vllm-ascend/pull/24734) 文档：950DT 上 DeepSeek V4.1 Flash + Mooncake KV pooling 部署指南（DP8 P/D + MooncakeConnectorV2 + AscendStoreConnector 前缀复用）
 
-**新提出（12）**
+#### 新提出（12）
 
 - 🚧 [#25191](https://github.com/vllm-project/vllm-ascend/pull/25191) **DeepSeek-V4.1-Flash prefill TP AllReduce 与 mHC 重叠**（@zzy-6666）
 - 🚧 [#25096](https://github.com/vllm-project/vllm-ascend/pull/25096) [MoE] **DeepSeek-V4.1 与 GLM 常驻专家池化**（resident expert pooling）（@pb19834141522-a11y）
@@ -249,9 +249,9 @@ CUDA graph / autotune / 量化 / 加载：
 
 ### B. 公共模块重构 / 特性
 
-**已合入（精选）**
+#### 已合入（精选）
 
-投机解码 / KV 传输 / 缓存：
+#### 投机解码 / KV 传输 / 缓存：
 
 - ✅ [#21738](https://github.com/vllm-project/vllm-ascend/pull/21738) **DSpine 投机解码支持 Ascend MRV2**（@dianWang325）
 - ✅ [#24987](https://github.com/vllm-project/vllm-ascend/pull/24987) layerwise KV saves 重叠执行、buffer 复用时再等待（@cocobronie2333-dot）
@@ -261,7 +261,7 @@ CUDA graph / autotune / 量化 / 加载：
 - ✅ [#24894](https://github.com/vllm-project/vllm-ascend/pull/24894) / [#25069](https://github.com/vllm-project/vllm-ascend/pull/25069) AscendStore lookup 禁用时允许 divergent Decode hits（@Yuli-yx）
 - ✅ [#24578](https://github.com/vllm-project/vllm-ascend/pull/24578) Mooncake hybrid KV page mapping 修复（@MarinaMiao）
 
-平台 / 引擎：
+#### 平台 / 引擎：
 
 - ✅ [#24642](https://github.com/vllm-project/vllm-ascend/pull/24642) 保留用户 `compilation_config.custom_ops`（@huapingzhang）
 - ✅ [#23492](https://github.com/vllm-project/vllm-ascend/pull/23492) MRV2 prepare_inputs 的 seq-lens CPU mirror 向量化（@Gokouneko）
@@ -272,9 +272,9 @@ CUDA graph / autotune / 量化 / 加载：
 - ✅ [#24361](https://github.com/vllm-project/vllm-ascend/pull/24361) W8A8/W4A8 shared-expert SwiGLU 融合在非对齐 TP 宽度上加防护（@pcb1990）
 - ✅ [#22900](https://github.com/vllm-project/vllm-ascend/pull/22900) + ✅ [#25167](https://github.com/vllm-project/vllm-ascend/pull/25167) FIA decode 冗余 attn mask 跳过的 backport 与回退（一进一出）
 
-**新提出（精选）**
+#### 新提出（精选）
 
-KV Pool / MemCache / Mooncake（本期最密集方向）：
+#### KV Pool / MemCache / Mooncake（本期最密集方向）：
 
 - 🆕 [#25043](https://github.com/vllm-project/vllm-ascend/pull/25043) **batch 内共享前缀 DRAM 读取用 NPU D2D 广播去重**（@Au21ke-1）
 - 🆕 [#25037](https://github.com/vllm-project/vllm-ascend/pull/25037) 消除 block-key layerwise AscendStore 的重复 PUT 与冗余 per-layer load gates（@Au21ke-1）
@@ -291,7 +291,7 @@ KV Pool / MemCache / Mooncake（本期最密集方向）：
 - 🚧 [#25205](https://github.com/vllm-project/vllm-ascend/pull/25205) 非均匀 PP 分区的物理缓存 ownership（@Lethobenthos20）
 - 🆕 [#25193](https://github.com/vllm-project/vllm-ascend/pull/25193) / [#25187](https://github.com/vllm-project/vllm-ascend/pull/25187) HiSparse：Decode 保留被动 MemCache 容量——两人分别提交同题 PR，注意收敛
 
-PCP / DCP（上下文并行，值得重点关注）：
+#### PCP / DCP（上下文并行，值得重点关注）：
 
 - 🆕 [#25127](https://github.com/vllm-project/vllm-ascend/pull/25127) / [#25128](https://github.com/vllm-project/vllm-ascend/pull/25128) / 🚧 [#25129](https://github.com/vllm-project/vllm-ascend/pull/25129) / 🚧 [#25130](https://github.com/vllm-project/vllm-ascend/pull/25130) **PCP device tiling 铺开四条注意力路径**：FA3 GQA / A5 CANN FlashAttn / A3 split-Q MLA / A5 FlashMLA（@drslark）
 - 🆕 [#25125](https://github.com/vllm-project/vllm-ascend/pull/25125) PCP indexer gathers 与 query projection 重叠（@li1how）
@@ -299,7 +299,7 @@ PCP / DCP（上下文并行，值得重点关注）：
 - 🆕 [#25104](https://github.com/vllm-project/vllm-ascend/pull/25104) DCP：单 token prefill 走 decode attention（@Sunny66888）
 - 🆕 [#25024](https://github.com/vllm-project/vllm-ascend/pull/25024) KV connectors 使用原生 DCP group（重构）（@li1how）
 
-MoE / 量化：
+#### MoE / 量化：
 
 - 🆕 [#25114](https://github.com/vllm-project/vllm-ascend/pull/25114) EPLB：**LPLB——路由时对重复专家做负载均衡**（@aKiii017）
 - 🚧 [#25093](https://github.com/vllm-project/vllm-ascend/pull/25093) 实验性 **W4A4 MegaMoE backend**（@danziheng1024）
@@ -309,7 +309,7 @@ MoE / 量化：
 - 🚧 [#25217](https://github.com/vllm-project/vllm-ascend/pull/25217) packed compressed-tensors W8A16（@diaochengxi）
 - 🆕 [#25171](https://github.com/vllm-project/vllm-ascend/pull/25171) PCP 下 MXFP8 O-projection 权重保持 ND 布局（@danziheng1024）
 
-Attention / 平台 / 代理 / 发布工程：
+#### Attention / 平台 / 代理 / 发布工程：
 
 - 🆕 [#25180](https://github.com/vllm-project/vllm-ascend/pull/25180) decode graphs 中滑窗层固定 KV 长度（@turkmenbeyza）
 - 🆕 [#25174](https://github.com/vllm-project/vllm-ascend/pull/25174) PagedAttention 512 维层在 HND KV 布局下保持 token-major（@turkmenbeyza）
