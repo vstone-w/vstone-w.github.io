@@ -246,12 +246,17 @@
     }
 
     main .card.categories .card-header > span:first-child {
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: flex-start !important;
-      gap: 0.75rem !important;
-      white-space: normal;
+      display: grid !important;
+      grid-template-columns: 2.4rem 1fr;
+      column-gap: 0.85rem;
+      row-gap: 0.6rem;
+      align-items: center !important;
       margin: 0 !important;
+    }
+
+    /* 文章数独占第二行，左缘与图标对齐 */
+    main .card.categories .card-header .text-muted.small {
+      grid-column: 1 / -1;
     }
 
     main .card.categories .card-header a {
@@ -275,7 +280,7 @@
     }
 
     main .card.categories {
-      min-height: 170px;
+      min-height: 150px;
     }
 
     /* 时间线行（归档/分类/标签列表）：标题-虚线-日期 按文字基线对齐 */
