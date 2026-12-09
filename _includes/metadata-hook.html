@@ -598,6 +598,11 @@
 
   /* ---------- 文章页三栏：左大纲 / 中正文 / 右同分类+最近更新 ---------- */
   @media (min-width: 1200px) {
+    /* 三栏激活的文章页：容器加宽到 1500px，正文列约 1000px */
+    #main-wrapper .container:has(.nx-toc-panel) {
+      max-width: 1500px !important;
+    }
+
     #panel-wrapper.nx-toc-panel {
       order: -1 !important;
       flex: 0 0 235px !important;
