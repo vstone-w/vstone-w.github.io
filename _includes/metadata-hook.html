@@ -522,9 +522,14 @@
       font-size: 0.86rem;
     }
 
+    #main-wrapper .row:has(> .nx-toc-panel) {
+      flex-wrap: nowrap !important;
+    }
+
     #main-wrapper .row > main {
-      flex: 1 1 auto !important;
+      flex: 1 1 0% !important;
       width: auto !important;
+      min-width: 0 !important;
       max-width: none !important;
     }
 
