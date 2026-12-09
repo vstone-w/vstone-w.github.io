@@ -118,7 +118,21 @@
     }
 
     #main-wrapper > .container {
-      max-width: 1080px !important;
+      max-width: 1250px !important;
+    }
+
+    /* 正文排版：行高与列表条目间距（日报类长列表更易读） */
+    #main-wrapper main li {
+      margin-bottom: 0.55rem;
+    }
+
+    #main-wrapper main li > p {
+      margin-bottom: 0.35rem;
+    }
+
+    #main-wrapper main p,
+    #main-wrapper main li {
+      line-height: 1.75;
     }
 
     /* 右侧栏（Chirpy 自带：文章页 TOC / 首页热门内容），细字号 */
