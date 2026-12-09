@@ -457,6 +457,35 @@
         if (w) w.parentNode.removeChild(w);
       });
     }
+
+    /* 分类页：底部追加标签云（标签页已并入分类页） */
+    var catContent = main.querySelector("div.content");
+    if (catContent && catContent.querySelector(".card.categories")) {
+      var section = document.createElement("div");
+      section.className = "nx-tags-section";
+      section.innerHTML = '<h3>标签</h3><div class="nx-tags-cloud"><span style="color:#9aa3ad;">加载中…</span></div>';
+      catContent.insertAdjacentElement("afterend", section);
+      fetch("/assets/js/data/search.json").then(function (r) { return r.json(); }).then(function (items) {
+        var counts = {};
+        items.forEach(function (it) {
+          String(it.tags || "").split(",").forEach(function (s) {
+            var tag = s.trim();
+            if (!tag) return;
+            counts[tag] = (counts[tag] || 0) + 1;
+          });
+        });
+        var cloud = section.querySelector(".nx-tags-cloud");
+        var names = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+        if (!names.length) { cloud.innerHTML = '<span style="color:#9aa3ad;">暂无标签</span>'; return; }
+        cloud.innerHTML = names.map(function (tag) {
+          return '<a class="nx-tag-chip" href="/tags/' + encodeURIComponent(tag) + '/">' + tag +
+            "<span>" + counts[tag] + "</span></a>";
+        }).join("");
+      }).catch(function () {
+        var cloud = section.querySelector(".nx-tags-cloud");
+        if (cloud) cloud.innerHTML = "";
+      });
+    }
   });
 
   /* 收藏切换：文档级委托，监听器不会被页面重渲染销毁 */
@@ -514,6 +543,44 @@
 
   #fav-btn i {
     margin-right: 0.3rem;
+  }
+
+  /* ---------- 分类页底部标签云 ---------- */
+  .nx-tags-section {
+    margin-top: 2rem;
+  }
+
+  .nx-tags-cloud {
+    line-height: 2.3;
+  }
+
+  .nx-tag-chip {
+    display: inline-block;
+    padding: 0.22rem 0.7rem;
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    background: #fff;
+    border: 1px solid rgba(28, 42, 68, 0.14);
+    border-radius: 999px;
+    color: #3d5a7a !important;
+    font-size: 0.88rem;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+  }
+
+  .nx-tag-chip span {
+    color: #9aa3ad;
+    margin-left: 0.35rem;
+    font-size: 0.78rem;
+  }
+
+  .nx-tag-chip:hover {
+    background: #3d5a7a;
+    border-color: #3d5a7a;
+  }
+
+  .nx-tag-chip:hover,
+  .nx-tag-chip:hover span {
+    color: #fff !important;
   }
 
   /* ---------- 文章页三栏：左大纲 / 中正文 / 右同分类+最近更新 ---------- */
