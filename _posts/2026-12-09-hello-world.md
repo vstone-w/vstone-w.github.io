@@ -1,8 +1,9 @@
 ---
-layout: post
-title:  "Hello World：第一篇文章"
-date:   2026-12-09 12:00:00 +0800
-categories: 随笔
+title: "Hello World：第一篇文章"
+date: 2026-12-09 12:00:00 +0800
+categories: [随笔]
+tags: [meta]
+pin: true
 ---
 
 欢迎来到我的博客 🎉
@@ -15,21 +16,22 @@ categories: 随笔
 
 ## 怎么写新文章
 
-在仓库的 `_posts/` 目录下新建一个文件，文件名必须是：
-
-```
-YYYY-MM-DD-文章标题.md
-```
-
-例如 `2026-12-10-my-first-note.md`，文件开头加上一段 front matter：
+在 `_posts/` 目录下新建 `YYYY-MM-DD-文章标题.md`，例如 `2026-12-10-my-first-note.md`，
+开头加上 front matter：
 
 ```yaml
 ---
-layout: post
-title:  "文章标题"
-date:   2026-12-10 12:00:00 +0800
-categories: 分类名
+title: 文章标题
+date: 2026-12-10 12:00:00 +0800
+categories: [分类]
+tags: [标签]
 ---
 ```
 
-后面直接写 Markdown 正文，push 到 GitHub 后一两分钟内就会自动出现在首页。
+后面直接写 Markdown 正文，push 到 GitHub 后 Actions 会自动构建发布。
+
+## 这篇文章用到的几个小功能
+
+- 文章右侧有 **目录**（TOC），下方有 **giscus 评论**（基于 GitHub Discussions）；
+- 文章标题下方能看到 **阅读量** 和 **阅读时长**；
+- `pin: true` 让本文置顶在首页。

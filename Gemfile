@@ -1,6 +1,14 @@
-# 可选：本地预览用。需要先安装 Ruby（Windows 用 RubyInstaller + Devkit）。
-# 安装依赖: bundle install
-# 启动预览: bundle exec jekyll serve  ->  http://127.0.0.1:4000
+# frozen_string_literal: true
+
 source "https://rubygems.org"
 
-gem "github-pages", group: :jekyll_plugins
+gem "jekyll-theme-chirpy", "~> 7.6"
+
+gem "html-proofer", "~> 5.0", group: :test
+
+platforms :windows, :jruby do
+  gem "tzinfo", ">= 1", "< 3"
+  gem "tzinfo-data"
+end
+
+gem "wdm", "~> 0.2.0", :platforms => [:windows]
