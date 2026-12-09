@@ -109,6 +109,20 @@
       font-size: 0.86rem;
     }
 
+    /* 顶栏行：隐藏面包屑，仅保留右侧搜索框 */
+    #topbar-wrapper #breadcrumb {
+      display: none !important;
+    }
+
+    /* 文章流保持极简：无卡片边框阴影 */
+    #main-wrapper .card,
+    #main-wrapper a.post-preview {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+
     html {
       scroll-padding-top: 64px;
     }
@@ -144,12 +158,13 @@
   }
 </style>
 
-<!-- 在正文前插入几何 Banner：文章/标签页取页标题，首页取站名+副标题 -->
+<!-- 在正文前插入几何 Banner：文章/标签页取页标题，首页（有文章列表）取站名+副标题 -->
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     var main = document.getElementById("main-wrapper");
     if (!main || document.getElementById("nx-hero")) return;
-    var h1 = main.querySelector("main h1");
+    var isHome = !!document.getElementById("post-list");
+    var h1 = isHome ? null : main.querySelector("main h1");
     var hero = document.createElement("div");
     hero.id = "nx-hero";
     var t = document.createElement("h1");
