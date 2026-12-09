@@ -1,78 +1,125 @@
 <!-- A placeholder to allow defining custom metadata -->
-<!-- 本站自定义样式：浅蓝页面背景 + 桌面端顶部导航（覆盖主题左侧边栏布局） -->
+<!-- 本站自定义样式：阮一峰式极简版式（大标题横幅 + 纯文字导航 + 居中窄栏）+ 浅蓝底色 -->
+<!-- 仅改桌面端（≥992px）；移动端保持 Chirpy 原生汉堡菜单交互 -->
 <style>
-  /* ---------- 浅蓝页面背景 ---------- */
+  /* ---------- 浅蓝页面背景（柔和版） ---------- */
   html[data-bs-theme="light"] {
-    --bs-body-bg: #eaf2fb;
+    --bs-body-bg: #f4f8fc;
   }
 
-  /* ---------- 桌面端（≥992px）：侧边栏改为顶部导航条 ---------- */
+  /* ---------- 桌面端（≥992px）：极简横幅版式 ---------- */
   @media (min-width: 992px) {
+    /* 顶部横幅：原侧边栏改为普通文档流顶栏 */
     #sidebar {
+      position: static !important;
       width: 100% !important;
       height: auto !important;
       overflow: visible !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      padding: 0.4rem 2rem !important;
-      background: rgba(255, 255, 255, 0.92);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 1px 4px rgba(30, 60, 120, 0.08);
-      z-index: 1030;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 2rem 1.5rem 1rem !important;
+      border-bottom: 1px solid #d9e6f2;
     }
 
-    /* 头像 + 站名（左侧） */
+    /* 隐藏头像与联系图标，纯文字极简 */
+    #avatar {
+      display: none !important;
+    }
+
     .profile-wrapper {
-      display: flex !important;
-      align-items: center;
-      gap: 0.75rem;
-      width: auto !important;
+      width: 100% !important;
       margin: 0 !important;
       padding: 0 !important;
     }
 
-    #avatar {
-      width: 2.5rem !important;
-      height: 2.5rem !important;
-    }
-
     .site-title {
+      font-size: 2.1rem !important;
+      font-weight: 900 !important;
       margin: 0 !important;
-      font-size: 1.3rem !important;
+      color: #24344d;
     }
 
     .site-subtitle {
-      display: none !important;
+      display: block !important;
+      height: auto !important;
+      margin: 0.4rem 0 0 !important;
+      font-size: 0.95rem !important;
+      color: #647d9b !important;
     }
 
-    /* 导航链接（中部横排） */
+    /* 纯文字导航：横排 + “/”分隔 */
     #sidebar > nav {
-      width: auto !important;
+      width: 100% !important;
       flex-grow: 0 !important;
+      margin-top: 0.85rem;
     }
 
     #sidebar .nav {
       flex-direction: row !important;
-      gap: 0.25rem;
+      flex-wrap: wrap;
+      gap: 0;
+      margin: 0 !important;
     }
 
-    /* 联系方式图标（右侧） */
-    .sidebar-bottom {
+    #sidebar .nav-item {
       width: auto !important;
-      margin: 0 0 0 auto !important;
-      padding: 0 !important;
+      display: flex;
+      align-items: center;
     }
 
-    /* 主内容区：不再给左侧让位，改为给顶部条让位 */
+    #sidebar .nav-link {
+      padding: 0.1rem 0.15rem !important;
+      font-size: 0.95rem !important;
+      text-transform: none !important;
+      letter-spacing: normal !important;
+      color: #46617f;
+    }
+
+    #sidebar .nav-link i {
+      display: none !important;
+    }
+
+    #sidebar .nav-item + .nav-item .nav-link::before {
+      content: "/";
+      color: #a9bdd4;
+      margin-right: 0.6rem;
+    }
+
+    /* 图标栏与面包屑顶条全部隐藏 */
+    .sidebar-bottom {
+      display: none !important;
+    }
+
+    #topbar-wrapper {
+      display: none !important;
+    }
+
+    /* 无右侧栏，内容居中窄栏 */
+    #panel-wrapper {
+      display: none !important;
+    }
+
     #main-wrapper {
       margin-left: 0 !important;
-      margin-top: 64px;
+      margin-top: 0 !important;
     }
 
-    /* 锚点跳转不被固定导航条遮挡 */
+    #main-wrapper > .container {
+      max-width: 760px !important;
+    }
+
+    #main-wrapper .row > main,
+    #main-wrapper .row > #tail-wrapper,
+    #tail-wrapper {
+      flex: 0 0 100% !important;
+      max-width: 100% !important;
+    }
+
+    /* 锚点定位留白（顶部横幅不固定，仍留少量余量） */
     html {
-      scroll-padding-top: 72px;
+      scroll-padding-top: 1.5rem;
     }
   }
 </style>
