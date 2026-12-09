@@ -2,7 +2,7 @@
 title: "sglang & vllm-ascend PR 日报 2026-12-09"
 description: "窗口 12-08 08:00 → 12-09 08:00 (+0800)：新提出 510 条、合入 162 条，其中 DeepSeek 相关 61 条"
 date: 2026-12-09 08:00:00 +0800
-categories: [LLM]
+categories: [仓库跟踪]
 tags: [sglang, vllm-ascend, DeepSeek, 每日追踪]
 ---
 
