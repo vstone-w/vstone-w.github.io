@@ -1,0 +1,78 @@
+<!-- A placeholder to allow defining custom metadata -->
+<!-- 本站自定义样式：浅蓝页面背景 + 桌面端顶部导航（覆盖主题左侧边栏布局） -->
+<style>
+  /* ---------- 浅蓝页面背景 ---------- */
+  html[data-bs-theme="light"] {
+    --bs-body-bg: #eaf2fb;
+  }
+
+  /* ---------- 桌面端（≥992px）：侧边栏改为顶部导航条 ---------- */
+  @media (min-width: 992px) {
+    #sidebar {
+      width: 100% !important;
+      height: auto !important;
+      overflow: visible !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      padding: 0.4rem 2rem !important;
+      background: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 1px 4px rgba(30, 60, 120, 0.08);
+      z-index: 1030;
+    }
+
+    /* 头像 + 站名（左侧） */
+    .profile-wrapper {
+      display: flex !important;
+      align-items: center;
+      gap: 0.75rem;
+      width: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    #avatar {
+      width: 2.5rem !important;
+      height: 2.5rem !important;
+    }
+
+    .site-title {
+      margin: 0 !important;
+      font-size: 1.3rem !important;
+    }
+
+    .site-subtitle {
+      display: none !important;
+    }
+
+    /* 导航链接（中部横排） */
+    #sidebar > nav {
+      width: auto !important;
+      flex-grow: 0 !important;
+    }
+
+    #sidebar .nav {
+      flex-direction: row !important;
+      gap: 0.25rem;
+    }
+
+    /* 联系方式图标（右侧） */
+    .sidebar-bottom {
+      width: auto !important;
+      margin: 0 0 0 auto !important;
+      padding: 0 !important;
+    }
+
+    /* 主内容区：不再给左侧让位，改为给顶部条让位 */
+    #main-wrapper {
+      margin-left: 0 !important;
+      margin-top: 64px;
+    }
+
+    /* 锚点跳转不被固定导航条遮挡 */
+    html {
+      scroll-padding-top: 72px;
+    }
+  }
+</style>
