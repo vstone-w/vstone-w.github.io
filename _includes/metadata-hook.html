@@ -262,6 +262,10 @@
     /* 圆点符号改为行内垂直居中，不再掉到基线以下 */
     #main-wrapper main ul.content li.d-flex::before {
       align-self: center !important;
+      position: static !important;
+      top: auto !important;
+      transform: none !important;
+      margin: 0 0.45rem 0 0.35rem !important;
     }
 
     #main-wrapper main ul.content li.d-flex .dash {
