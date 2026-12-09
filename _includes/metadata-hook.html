@@ -361,8 +361,10 @@
     t.className = "nx-hero-title";
     var siteTitle = "vstone-w 的博客";
     if (h1) {
-      /* 页面标题取 document.title 的第一段（标签/分类页自动去掉计数徽章文本） */
-      t.textContent = document.title.split("|")[0].trim();
+      /* 页面标题取 document.title 的第一段；为空（部分标签页）则回退用页面 h1 文本 */
+      var seg = document.title.split("|")[0].trim();
+      if (!seg) seg = h1.textContent.trim();
+      t.textContent = seg;
       h1.style.display = "none";
     } else {
       /* 标签页（关于/收藏夹等）优先用其页名 */
@@ -381,32 +383,47 @@
     hero.appendChild(t);
     document.body.insertBefore(hero, main);
 
-    /* 文章页：注入收藏按钮 */
+    /* 文章页：注入收藏按钮；点击用文档级事件委托（chirpy 异步重渲染 post-meta 会销毁按钮上的监听器） */
     var meta = main.querySelector("main .post-meta");
     if (meta && !document.getElementById("fav-btn")) {
-      var u = location.pathname;
+      var u0 = location.pathname;
       var postTitle = document.title.split("|")[0].trim();
       var btn = document.createElement("button");
       btn.id = "fav-btn";
       btn.type = "button";
-      var paint = function () {
-        var on = window.__favHas(u);
-        btn.className = on ? "fav-on" : "";
-        btn.innerHTML = '<i class="' + (on ? "fas" : "far") + ' fa-star"></i> ' + (on ? "已收藏" : "收藏");
+      btn.appendChild(document.createElement("i"));
+      var span = document.createElement("span");
+      btn.appendChild(span);
+      var paint = function (el, on) {
+        el.className = on ? "fav-on" : "";
+        el.firstChild.className = (on ? "fas" : "far") + " fa-star";
+        el.lastChild.textContent = on ? "已收藏" : "收藏";
       };
-      btn.addEventListener("click", function () {
-        var list = window.__favGet();
-        if (window.__favHas(u)) {
-          window.__favSet(list.filter(function (x) { return x.u !== u; }));
-        } else {
-          list.push({ u: u, t: postTitle, d: new Date().toISOString().slice(0, 10) });
-          window.__favSet(list);
-        }
-        paint();
-      });
-      paint();
+      paint(btn, window.__favHas(u0));
       meta.appendChild(btn);
     }
+  });
+
+  /* 收藏切换：文档级委托，监听器不会被页面重渲染销毁 */
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest("#fav-btn") : null;
+    if (!btn) return;
+    var u = location.pathname;
+    var list = window.__favGet();
+    var on = window.__favHas(u);
+    if (on) {
+      window.__favSet(list.filter(function (x) { return x.u !== u; }));
+    } else {
+      var postTitle = document.title.split("|")[0].trim() || u;
+      list.push({ u: u, t: postTitle, d: new Date().toISOString().slice(0, 10) });
+      window.__favSet(list);
+    }
+    var on2 = window.__favHas(u);
+    btn.className = on2 ? "fav-on" : "";
+    var ic = btn.querySelector("i");
+    var sp = btn.querySelector("span");
+    if (ic) ic.className = (on2 ? "fas" : "far") + " fa-star";
+    if (sp) sp.textContent = on2 ? "已收藏" : "收藏";
   });
 </script>
 
