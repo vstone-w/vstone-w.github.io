@@ -76,11 +76,26 @@
     <div class="meta-grid">
       <div>
         <label>分类（多个用逗号分隔）</label>
-        <input type="text" id="f-cats" placeholder="随笔">
+        <input type="text" id="f-cats" list="cat-suggestions" placeholder="随笔">
+        <datalist id="cat-suggestions">
+          <option value="sglang">
+          <option value="算子调优">
+          <option value="软件工程">
+          <option value="随笔">
+          <option value="仓库跟踪">
+        </datalist>
       </div>
       <div>
         <label>标签（多个用逗号分隔）</label>
-        <input type="text" id="f-tags" placeholder="sglang, NPU">
+        <input type="text" id="f-tags" list="tag-suggestions" placeholder="sglang, NPU">
+        <datalist id="tag-suggestions">
+          <option value="meta">
+          <option value="sglang">
+          <option value="NPU">
+          <option value="算子调优">
+          <option value="软件工程">
+          <option value="测试">
+        </datalist>
       </div>
     </div>
     <label>文件名（自动生成，可手动修改；URL 使用其中的“名称”部分）</label>
