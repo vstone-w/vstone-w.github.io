@@ -1,0 +1,29 @@
+# ===== 站点基本信息 =====
+title: vstone-w 的主页
+# email: your-email@example.com   # 想在页脚展示邮箱就取消注释
+description: >-
+  个人主页与技术博客：深度学习、LLM 推理与系统编程的学习记录。
+
+# 用户站点（仓库名为 vstone-w.github.io）的固定写法：baseurl 必须留空
+url: "https://vstone-w.github.io"
+baseurl: ""
+
+lang: zh-CN
+
+# 顶部导航栏（按需增删页面文件）
+header_pages:
+  - about.md
+
+# Markdown 引擎（GitHub Pages 默认）
+markdown: kramdown
+
+# 主题：GitHub Pages 原生内置，无需本地安装
+theme: minima
+
+# GitHub Pages 官方白名单内的插件
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# 页脚展示的社交账号
+github_username: vstone-w
