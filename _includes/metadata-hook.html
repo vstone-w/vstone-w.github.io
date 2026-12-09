@@ -109,6 +109,11 @@
       line-height: 1.4 !important;
     }
 
+    /* 标签已并入分类页：跳转页不进顶部导航（整项隐藏，避免空分隔符） */
+    #sidebar .nav-item:has(> a[href="/tags/"]) {
+      display: none !important;
+    }
+
     /* 主题给激活项留的伪元素装饰/行高差异，全部中和 */
     #sidebar .nav-item.active::before,
     #sidebar .nav-item.active::after {
