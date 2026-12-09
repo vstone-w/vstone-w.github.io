@@ -169,6 +169,7 @@
 </style>
 
 <!-- 在正文前插入几何 Banner：文章/标签页取页标题，首页（有文章列表）取站名+副标题 -->
+<!-- 注意：Jekyll 的 compress 布局会把内联脚本压成一行，脚本内禁用 // 行注释 -->
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     var main = document.getElementById("main-wrapper");
@@ -180,12 +181,8 @@
     var t = document.createElement("h1");
     t.className = "nx-hero-title";
     if (h1) {
-      // 标签/分类页的 h1 形如 “meta 1”（名称 + 计数徽章），只取名称文本
-      var firstText =
-        h1.firstChild && h1.firstChild.nodeType === 3
-          ? h1.firstChild.textContent
-          : h1.textContent;
-      t.textContent = firstText.trim() || h1.textContent.trim();
+      /* 页面标题取 document.title 的第一段（标签/分类页自动去掉计数徽章文本） */
+      t.textContent = document.title.split("|")[0].trim();
       h1.style.display = "none";
     } else {
       t.textContent = "vstone-w 的博客";
