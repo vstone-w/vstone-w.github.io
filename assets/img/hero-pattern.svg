@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMid slice">
+  <rect width="1440" height="240" fill="#2a2d31"/>
+  <polygon points="0,240 340,0 760,240" fill="#222428"/>
+  <polygon points="120,240 420,40 720,240" fill="#31353a"/>
+  <polygon points="820,240 1080,10 1360,240" fill="#96504f"/>
+  <polygon points="1040,240 1260,80 1440,240" fill="#4b7263"/>
+  <polygon points="700,240 980,60 1240,240" fill="#33373d" opacity="0.85"/>
+  <polygon points="0,240 180,120 380,240" fill="#40454b"/>
+</svg>
