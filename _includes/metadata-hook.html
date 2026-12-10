@@ -501,6 +501,31 @@
         var cloud = section.querySelector(".nx-tags-cloud");
         if (cloud) cloud.innerHTML = "";
       });
+
+      /* 标签链接须与 Jekyll slug 规则一致：ASCII 转小写、空格转连字符（中文不受影响） */
+      var chipUrl = function (tag) {
+        return "/tags/" + encodeURIComponent(tag.toLowerCase().replace(/\s+/g, "-")) + "/";
+      };
+      fetch("/assets/js/data/search.json").then(function (r) { return r.json(); }).then(function (items) {
+        var counts = {};
+        items.forEach(function (it) {
+          String(it.tags || "").split(",").forEach(function (s) {
+            var tag = s.trim();
+            if (!tag) return;
+            counts[tag] = (counts[tag] || 0) + 1;
+          });
+        });
+        var cloud = section.querySelector(".nx-tags-cloud");
+        var names = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+        if (!names.length) { cloud.innerHTML = '<span style="color:#9aa3ad;">暂无标签</span>'; return; }
+        cloud.innerHTML = names.map(function (tag) {
+          return '<a class="nx-tag-chip" href="' + chipUrl(tag) + '">' + tag +
+            "<span>" + counts[tag] + "</span></a>";
+        }).join("");
+      }).catch(function () {
+        var cloud = section.querySelector(".nx-tags-cloud");
+        if (cloud) cloud.innerHTML = "";
+      });
     }
   });
 
