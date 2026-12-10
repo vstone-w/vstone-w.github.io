@@ -411,7 +411,10 @@
     document.body.insertBefore(hero, main);
 
     /* 文章页：注入收藏按钮；点击用文档级事件委托（chirpy 异步重渲染 post-meta 会销毁按钮上的监听器） */
-    var meta = main.querySelector("main .post-meta");
+    /* 仅限 /posts/ 下的文章详情页——首页文章卡片里也有 .post-meta，会被误匹配 */
+    var meta = location.pathname.indexOf("/posts/") === 0
+      ? main.querySelector("main .post-meta")
+      : null;
     if (meta && !document.getElementById("fav-btn")) {
       var u0 = location.pathname;
       var postTitle = document.title.split("|")[0].trim();
