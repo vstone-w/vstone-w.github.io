@@ -97,6 +97,13 @@
           <option value="测试">
         </datalist>
       </div>
+      <div>
+        <label>置顶（在首页顶部显示 + 图钉标记）</label>
+        <label style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0 0;color:#24344d;font-size:0.92rem;">
+          <input type="checkbox" id="f-pin" style="width:auto;margin:0;">
+          置顶这篇文章
+        </label>
+      </div>
     </div>
     <label>文件名（自动生成，可手动修改；URL 使用其中的“名称”部分）</label>
     <input type="text" id="f-name">
@@ -253,6 +260,7 @@
     $("f-title").value = "";
     $("f-cats").value = "随笔";
     $("f-tags").value = "";
+    $("f-pin").checked = false;
     $("f-name").value = t.date + "-new-post.md";
     $("f-body").value = "从这里开始写正文……\n";
     $("editor").hidden = false;
@@ -268,6 +276,7 @@
     $("f-title").value = (getMeta(meta, "title") || "").replace(/^"|"$/g, "");
     $("f-cats").value = parseList(getMeta(meta, "categories")).join(", ");
     $("f-tags").value = parseList(getMeta(meta, "tags")).join(", ");
+    $("f-pin").checked = getMeta(meta, "pin") === "true";
     $("f-name").value = name;
     $("f-body").value = body;
     $("editor").hidden = false;
@@ -291,6 +300,7 @@
     if (!getMeta(meta, "date")) setMeta(meta, "date", '"' + nowStamp().time + '"');
     setMeta(meta, "categories", buildList(cats.length ? cats : ["随笔"]));
     setMeta(meta, "tags", buildList(tags));
+    setMeta(meta, "pin", $("f-pin").checked ? "true" : "false");
 
     var text = "---\n" + meta.map(function (p) { return p[0] + ": " + p[1]; }).join("\n") +
       "\n---\n\n" + body;
