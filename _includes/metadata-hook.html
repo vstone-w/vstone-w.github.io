@@ -596,6 +596,34 @@
     margin-right: 0.3rem;
   }
 
+  /* ---------- 右栏热门标签：两列对齐网格 ---------- */
+  #panel-wrapper section .d-flex.flex-wrap {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 0.6rem;
+    margin-right: 0 !important;
+  }
+
+  #panel-wrapper .post-tag {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.32rem 0.4rem !important;
+    border-radius: 999px !important;
+    font-size: 0.85rem !important;
+    line-height: 1.3 !important;
+    white-space: nowrap;
+    background: #fff !important;
+    border: 1px solid rgba(28, 42, 68, 0.16) !important;
+    color: #3d5a7a !important;
+  }
+
+  #panel-wrapper .post-tag:hover {
+    background: #3d5a7a !important;
+    border-color: #3d5a7a !important;
+    color: #fff !important;
+  }
+
   /* ---------- 分类页底部标签云 ---------- */
   .nx-tags-section {
     margin-top: 2rem;
