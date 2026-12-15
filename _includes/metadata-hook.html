@@ -563,6 +563,50 @@
         listEl.insertAdjacentElement("beforebegin", pc);
       }
     }
+
+    /* Mermaid 图表配色：渲染后覆盖内联样式（mermaid v11 会写带 !important 的内联色，CSS 无法覆盖） */
+    var mmTries = 0;
+    var mmTimer = setInterval(function () {
+      mmTries++;
+      var mmSvgs = main.querySelectorAll(".mermaid svg");
+      if (mmSvgs.length) {
+        clearInterval(mmTimer);
+        var mmRecolor = function () {
+          mmSvgs.forEach(function (svg) {
+            svg.querySelectorAll(".node rect, .node polygon, .node circle, .node ellipse, .node path, .node .label-container, .node .basic").forEach(function (s) {
+              s.style.setProperty("fill", "#eef2ff", "important");
+              s.style.setProperty("stroke", "#818cf8", "important");
+            });
+            svg.querySelectorAll(".nodeLabel, .nodeLabel p, .nodeLabel span, .label text").forEach(function (t) {
+              t.style.setProperty("color", "#1c3d5a", "important");
+            });
+            svg.querySelectorAll(".edgePath path, .flowchart-link, .edge-path").forEach(function (p) {
+              p.style.setProperty("stroke", "#a5b4cd", "important");
+            });
+            svg.querySelectorAll("marker path, marker circle, .marker").forEach(function (p) {
+              p.style.setProperty("fill", "#a5b4cd", "important");
+              p.style.setProperty("stroke", "#a5b4cd", "important");
+            });
+            svg.querySelectorAll(".edgeLabel, .edgeLabel div, .edgeLabel span, .edgeLabel p").forEach(function (s) {
+              s.style.setProperty("color", "#46617f", "important");
+              s.style.setProperty("background-color", "transparent", "important");
+            });
+            svg.querySelectorAll(".cluster rect").forEach(function (c) {
+              c.style.setProperty("fill", "rgba(99,102,241,0.05)", "important");
+              c.style.setProperty("stroke", "#c7d2fe", "important");
+            });
+            svg.querySelectorAll(".cluster-label, .cluster-label span, .cluster-label text").forEach(function (s) {
+              s.style.setProperty("color", "#46617f", "important");
+            });
+          });
+        };
+        mmRecolor();
+        setTimeout(mmRecolor, 800);
+        setTimeout(mmRecolor, 2000);
+      } else if (mmTries > 120) {
+        clearInterval(mmTimer);
+      }
+    }, 300);
   });
 
   /* 收藏切换：文档级委托，监听器不会被页面重渲染销毁 */
