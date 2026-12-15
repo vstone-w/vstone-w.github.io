@@ -387,6 +387,39 @@
     return window.__favGet().some(function (x) { return x.u === u; });
   };
 
+  /* Mermaid 主题：劫持 initialize 注入站点配色（轮询等待 mermaid 加载） */
+  (function () {
+    var tries = 0;
+    var poll = setInterval(function () {
+      tries++;
+      if (window.mermaid && typeof window.mermaid.initialize === "function") {
+        clearInterval(poll);
+        var origInit = window.mermaid.initialize.bind(window.mermaid);
+        var palette = {
+          primaryColor: "#eef2ff",
+          primaryBorderColor: "#818cf8",
+          primaryTextColor: "#1c3d5a",
+          secondaryColor: "#f4f6ff",
+          secondaryBorderColor: "#a5b4cd",
+          tertiaryColor: "#f8faff",
+          lineColor: "#a5b4cd",
+          textColor: "#1c3d5a",
+          mainBkg: "#eef2ff",
+          fontSize: "15px"
+        };
+        window.mermaid.initialize = function (config) {
+          config = config || {};
+          config.theme = "base";
+          config.themeVariables = Object.assign({}, palette, config.themeVariables || {});
+          return origInit(config);
+        };
+        window.mermaid.initialize({});
+      } else if (tries > 240) {
+        clearInterval(poll);
+      }
+    }, 50);
+  })();
+
   document.addEventListener("DOMContentLoaded", function () {
     var main = document.getElementById("main-wrapper");
     if (!main || document.getElementById("nx-hero")) return;
@@ -585,9 +618,66 @@
     color: #f5b800;
   }
 
+  /* ---------- Mermaid 图表配色与站点统一 ---------- */
+  #main-wrapper main [id^="mermaid"] svg .node rect,
+  #main-wrapper main [id^="mermaid"] svg .node circle,
+  #main-wrapper main [id^="mermaid"] svg .node ellipse,
+  #main-wrapper main [id^="mermaid"] svg .node polygon,
+  #main-wrapper main [id^="mermaid"] svg .node path {
+    fill: #eef2ff !important;
+    stroke: #818cf8 !important;
+    stroke-width: 1.5px !important;
+  }
+
+  #main-wrapper main [id^="mermaid"] svg .nodeLabel,
+  #main-wrapper main [id^="mermaid"] svg .label,
+  #main-wrapper main [id^="mermaid"] svg span.nodeLabel {
+    color: #1c3d5a !important;
+  }
+
+  #main-wrapper main [id^="mermaid"] svg .nodeLabel p,
+  #main-wrapper main [id^="mermaid"] svg span.nodeLabel,
+  #main-wrapper main [id^="mermaid"] svg .labelBkg {
+    background-color: transparent !important;
+  }
+
+  #main-wrapper main [id^="mermaid"] svg .edgePath .path,
+  #main-wrapper main [id^="mermaid"] svg .flowchart-link {
+    stroke: #a5b4cd !important;
+  }
+
+  #main-wrapper main [id^="mermaid"] svg .arrowheadPath,
+  #main-wrapper main [id^="mermaid"] svg marker path {
+    fill: #a5b4cd !important;
+    stroke: #a5b4cd !important;
+  }
+
+  #main-wrapper main [id^="mermaid"] svg .cluster rect {
+    fill: rgba(99, 102, 241, 0.05) !important;
+    stroke: #c7d2fe !important;
+  }
+
+  #main-wrapper main [id^="mermaid"] svg .cluster-label,
+  #main-wrapper main [id^="mermaid"] svg .cluster-label text {
+    color: #46617f !important;
+    fill: #46617f !important;
+  }
+
+  #main-wrapper main [id^="mermaid"] svg .edgeLabel rect,
+  #main-wrapper main [id^="mermaid"] svg .edgeLabel p {
+    background-color: transparent !important;
+    fill: transparent !important;
+  }
+
+  #main-wrapper main [id^="mermaid"] svg .edgeLabel .label div,
+  #main-wrapper main [id^="mermaid"] svg .edgeLabel span {
+    color: #46617f !important;
+  }
+
   #fav-btn i {
     margin-right: 0.3rem;
   }
+
 
   /* ---------- 首页精选项目卡片 ---------- */
   .nx-project-card a {
