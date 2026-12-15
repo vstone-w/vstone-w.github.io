@@ -491,26 +491,6 @@
       section.className = "nx-tags-section";
       section.innerHTML = '<h3>标签</h3><div class="nx-tags-cloud"><span style="color:#9aa3ad;">加载中…</span></div>';
       catContent.insertAdjacentElement("afterend", section);
-      fetch("/assets/js/data/search.json").then(function (r) { return r.json(); }).then(function (items) {
-        var counts = {};
-        items.forEach(function (it) {
-          String(it.tags || "").split(",").forEach(function (s) {
-            var tag = s.trim();
-            if (!tag) return;
-            counts[tag] = (counts[tag] || 0) + 1;
-          });
-        });
-        var cloud = section.querySelector(".nx-tags-cloud");
-        var names = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
-        if (!names.length) { cloud.innerHTML = '<span style="color:#9aa3ad;">暂无标签</span>'; return; }
-        cloud.innerHTML = names.map(function (tag) {
-          return '<a class="nx-tag-chip" href="/tags/' + encodeURIComponent(tag) + '/">' + tag +
-            "<span>" + counts[tag] + "</span></a>";
-        }).join("");
-      }).catch(function () {
-        var cloud = section.querySelector(".nx-tags-cloud");
-        if (cloud) cloud.innerHTML = "";
-      });
 
       /* 标签链接须与 Jekyll slug 规则一致：ASCII 转小写、空格转连字符（中文不受影响） */
       var chipUrl = function (tag) {
@@ -536,6 +516,19 @@
         var cloud = section.querySelector(".nx-tags-cloud");
         if (cloud) cloud.innerHTML = "";
       });
+    }
+
+    /* 首页：精选项目卡片（sglang-skills 仓库跳转） */
+    if (isHome) {
+      var listEl = document.getElementById("post-list");
+      if (listEl && !document.querySelector(".nx-project-card")) {
+        var pc = document.createElement("div");
+        pc.className = "nx-project-card";
+        pc.innerHTML = '<a href="https://github.com/vstone-w/sglang-skills" target="_blank" rel="noopener">' +
+          '<span class="nx-p-icon"><i class="fab fa-github"></i></span>' +
+          '<span class="nx-p-body"><b>sglang-skills</b><span>sglang 学习笔记、技能积累与实验记录 ↗</span></span></a>';
+        listEl.insertAdjacentElement("beforebegin", pc);
+      }
     }
   });
 
@@ -594,6 +587,55 @@
 
   #fav-btn i {
     margin-right: 0.3rem;
+  }
+
+  /* ---------- 首页精选项目卡片 ---------- */
+  .nx-project-card a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    background: #ffffff;
+    border: 1px solid rgba(28, 42, 68, 0.07);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 6px 24px rgba(30, 50, 110, 0.08);
+    text-decoration: none !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .nx-project-card a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(30, 50, 110, 0.13);
+  }
+
+  .nx-p-icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: #26292e;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .nx-p-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nx-p-body b {
+    color: #17181c;
+    font-size: 1.05rem;
+  }
+
+  .nx-p-body > span {
+    color: #6b7280;
+    font-size: 0.88rem;
+    margin-top: 0.2rem;
   }
 
   /* ---------- 右栏热门标签：两列对齐网格 ---------- */
