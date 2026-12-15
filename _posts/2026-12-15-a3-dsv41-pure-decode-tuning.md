@@ -3,6 +3,7 @@ title: "Ascend A3 · DeepSeek-V4.1-Flash 纯 Decode 性能调优实战复盘"
 date: 2026-12-15 10:00:00 +0800
 categories: [sglang]
 tags: [sglang, DeepSeek, NPU, Ascend, 性能调优]
+mermaid: true
 ---
 
 > **硬件与评测基线**
