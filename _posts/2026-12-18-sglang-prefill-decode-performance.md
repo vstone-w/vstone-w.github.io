@@ -58,7 +58,7 @@ description: "同一服务连续两轮吞吐仅差 0.04%，为什么只有一轮
 
 ### 先算目标留了多少收尾时间
 
-若总输入为 8,388,608，目标严格大于 77,200 token/s，整轮必须短于 108.66 秒。开头两轮最后一条分别在 96.88 和 97.24 秒发出，留给全部请求收尾的时间只有约 11.78 和 11.43 秒。一次末段拥塞就可能同时拖垮 TTFT 和吞吐。
+若总输入为 8,388,608，目标严格大于 77,200 token/s，整轮的时间上限约为 108.66 秒。开头两轮最后一条分别在 96.88 和 97.24 秒发出，留给全部请求收尾的时间只有约 11.78 和 11.42 秒。一次末段拥塞就可能同时拖垮 TTFT 和吞吐。
 
 把速率压得过低同样有代价。若最后一条发出时预算已耗尽，换再快的内核也救不了这一轮的整机吞吐。这个判断只需请求时间戳，跑完整个并发矩阵之前就能用。
 
@@ -196,3 +196,14 @@ Engram 查表也做了类似实验。合成设备表上，120 行的哈希、查
 相关实现见 [Ascend/sglang #1599](https://github.com/Ascend/sglang/pull/1599)。文中的局部微测、开发期服务和空闲流同步实验来自不同阶段，数字不代表合并提交在所有平台的收益。此前的 [纯 Decode 调优复盘](/posts/a3-dsv41-pure-decode-tuning/) 记录了另一组并发与步时实验。
 
 我把这套排查过程拆成了 [Prefill 性能诊断](https://github.com/vstone-w/sglang-skills/tree/main/skills/prefill-perf-tuning) 和 [Decode 性能调优](https://github.com/vstone-w/sglang-skills/tree/main/skills/decode-perf-tuning)。换场景后，先给出一轮原始日志、目标指标与实际工作量，再决定下一轮最值得改变什么。
+
+两个技能都附了可独立运行的 Python 脚本。从技能仓库根目录执行下面的命令即可复算。第一条读取同名的 AISBench JSON 和 CSV，需用正式窗口的服务端计数替换示例值。第二条检查选定阶段的条数和输出长度。第三条比较两份逐步记录，CSV 的字段与取数方法见仓库内的说明。
+
+```bash
+python3 skills/prefill-perf-tuning/scripts/audit_prefill.py native gsm8k.json \
+  --zero-cache --cached-tokens 0 --new-tokens 8388608 --expected-requests 128 \
+  --max-ttft-ms 10000 --min-input-tps 77200
+python3 skills/decode-perf-tuning/scripts/audit_decode.py window aisbench.log \
+  --stage stable --expected-requests 512 --output-len 1024
+python3 skills/decode-perf-tuning/scripts/audit_decode.py steps base.csv change.csv --target-tps 14735
+```
