@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 527" width="600" height="527" role="img" aria-labelledby="title desc">
+  <title id="title">16 并发下五套 Prefill 配置的探测结果</title>
+  <desc id="desc">在 16K 和 64K 下各用同样的请求数和并发上限逐步比较，单独放大分块后 16K 变慢。后几组同时涉及融合、重排与窗口回放，不能视作单项收益。</desc>
+  <rect width="600" height="527" rx="16" fill="#f5f8fa"/>
+  <g font-family="Inter, Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="24" y="40" font-size="24" font-weight="700" text-anchor="start" fill="#142f44">从首轮摸测到热态复验</text>
+    <text x="576" y="39" font-size="18" font-weight="600" text-anchor="end" fill="#415d72">并发 16 · 不限速</text>
+    <text x="24" y="84" font-size="21" font-weight="700" text-anchor="start" fill="#142f44">16K · 平均 TTFT</text>
+    <text x="576" y="84" font-size="18" font-weight="600" text-anchor="end" fill="#415d72">输入 token/s</text>
+    <text x="239" y="84" font-size="18" font-weight="550" text-anchor="middle" fill="#415d72">4 秒线</text>
+    <text x="24" y="120" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">P0</text>
+    <text x="59" y="120" font-size="18.5" font-weight="550" text-anchor="start" fill="#142f44">起点</text>
+    <rect x="169" y="105" width="147.07" height="17" rx="2" fill="#55758e"/>
+    <text x="324.07" y="120" font-size="18" font-weight="650" text-anchor="start" fill="#55758e">8.404</text>
+    <text x="576" y="120" font-size="20" font-weight="650" text-anchor="end" fill="#55758e">31,108</text>
+    <text x="24" y="154" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">P1</text>
+    <text x="59" y="154" font-size="18.5" font-weight="550" text-anchor="start" fill="#142f44">放大分块</text>
+    <rect x="169" y="139" width="207.505" height="17" rx="2" fill="#55758e"/>
+    <text x="384.505" y="154" font-size="18" font-weight="650" text-anchor="start" fill="#55758e">11.857</text>
+    <text x="576" y="154" font-size="20" font-weight="650" text-anchor="end" fill="#55758e">22,064</text>
+    <text x="24" y="188" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">P2</text>
+    <text x="59" y="188" font-size="18.5" font-weight="550" text-anchor="start" fill="#142f44">融合与重排</text>
+    <rect x="169" y="173" width="77.196" height="17" rx="2" fill="#55758e"/>
+    <text x="254.196" y="188" font-size="18" font-weight="650" text-anchor="start" fill="#55758e">4.411</text>
+    <text x="576" y="188" font-size="20" font-weight="650" text-anchor="end" fill="#55758e">59,107</text>
+    <text x="24" y="222" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">P3</text>
+    <text x="59" y="222" font-size="18.5" font-weight="550" text-anchor="start" fill="#142f44">加窗口回放</text>
+    <rect x="169" y="207" width="50.295" height="17" rx="2" fill="#00776e"/>
+    <text x="248" y="222" font-size="18" font-weight="650" text-anchor="start" fill="#00776e">2.874</text>
+    <text x="576" y="222" font-size="20" font-weight="650" text-anchor="end" fill="#00776e">90,474</text>
+    <text x="24" y="256" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">P4</text>
+    <text x="59" y="256" font-size="18.5" font-weight="550" text-anchor="start" fill="#142f44">分块与聚批</text>
+    <rect x="169" y="241" width="44.658" height="17" rx="2" fill="#00776e"/>
+    <text x="248" y="256" font-size="18" font-weight="650" text-anchor="start" fill="#00776e">2.552</text>
+    <text x="576" y="256" font-size="20" font-weight="650" text-anchor="end" fill="#00776e">101,782</text>
+    <line x1="239" y1="94" x2="239" y2="264" stroke="#142f44" stroke-width="1.7" stroke-dasharray="4 4"/>
+    <text x="24" y="307" font-size="21" font-weight="700" text-anchor="start" fill="#142f44">64K · 平均 TTFT</text>
+    <text x="576" y="307" font-size="18" font-weight="600" text-anchor="end" fill="#415d72">输入 token/s</text>
+    <text x="230.765" y="307" font-size="18" font-weight="550" text-anchor="middle" fill="#415d72">10 秒线</text>
+    <text x="24" y="343" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">P0</text>
+    <text x="59" y="343" font-size="18.5" font-weight="550" text-anchor="start" fill="#142f44">起点</text>
+    <rect x="169" y="328" width="202.522" height="17" rx="2" fill="#55758e"/>
+    <text x="379.522" y="343" font-size="18" font-weight="650" text-anchor="start" fill="#55758e">32.789</text>
+    <text x="576" y="343" font-size="20" font-weight="650" text-anchor="end" fill="#55758e">31,935</text>
+    <text x="24" y="377" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">P1</text>
+    <text x="59" y="377" font-size="18.5" font-weight="550" text-anchor="start" fill="#142f44">放大分块</text>
+    <rect x="169" y="362" width="194.398" height="17" rx="2" fill="#55758e"/>
+    <text x="371.398" y="377" font-size="18" font-weight="650" text-anchor="start" fill="#55758e">31.474</text>
+    <text x="576" y="377" font-size="20" font-weight="650" text-anchor="end" fill="#55758e">33,255</text>
+    <text x="24" y="411" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">P2</text>
+    <text x="59" y="411" font-size="18.5" font-weight="550" text-anchor="start" fill="#142f44">融合与重排</text>
+    <rect x="169" y="396" width="110.871" height="17" rx="2" fill="#55758e"/>
+    <text x="287.871" y="411" font-size="18" font-weight="650" text-anchor="start" fill="#55758e">17.951</text>
+    <text x="576" y="411" font-size="20" font-weight="650" text-anchor="end" fill="#55758e">58,260</text>
+    <text x="24" y="445" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">P3</text>
+    <text x="59" y="445" font-size="18.5" font-weight="550" text-anchor="start" fill="#142f44">加窗口回放</text>
+    <rect x="169" y="430" width="64.898" height="17" rx="2" fill="#55758e"/>
+    <text x="241.898" y="445" font-size="18" font-weight="650" text-anchor="start" fill="#55758e">10.507</text>
+    <text x="576" y="445" font-size="20" font-weight="650" text-anchor="end" fill="#55758e">99,375</text>
+    <text x="24" y="479" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">P4</text>
+    <text x="59" y="479" font-size="18.5" font-weight="550" text-anchor="start" fill="#142f44">分块与聚批</text>
+    <rect x="169" y="464" width="57.214" height="17" rx="2" fill="#00776e"/>
+    <text x="239.765" y="479" font-size="18" font-weight="650" text-anchor="start" fill="#00776e">9.263</text>
+    <text x="576" y="479" font-size="20" font-weight="650" text-anchor="end" fill="#00776e">112,640</text>
+    <line x1="230.765" y1="317" x2="230.765" y2="487" stroke="#142f44" stroke-width="1.7" stroke-dasharray="4 4"/>
+    <line x1="24" y1="279" x2="576" y2="279" stroke="#dce5ec" stroke-width="1.4"/>
+    <rect x="24" y="495" width="18" height="13" rx="2" fill="#00776e"/>
+    <text x="48" y="508" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">同轮两项达标</text>
+    <text x="576" y="508" font-size="17.5" font-weight="500" text-anchor="end" fill="#415d72">两幅图各用自己的秒数刻度</text>
+  </g>
+</svg>

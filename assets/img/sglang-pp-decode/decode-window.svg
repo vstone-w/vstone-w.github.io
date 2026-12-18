@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 346" width="600" height="346" role="img" aria-labelledby="title desc">
+  <title id="title">Decode 先看原生窗口覆盖了几条请求</title>
+  <desc id="desc">示例中异常稳态仅统计 33 条，有效窗口覆盖预期的 512 条，另一组全程统计覆盖 12000 条。条数比例不等于窗口时长比例。</desc>
+  <rect width="600" height="346" rx="16" fill="#f5f8fa"/>
+  <g font-family="Inter, Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="24" y="40" font-size="24" font-weight="700" text-anchor="start" fill="#142f44">原生统计覆盖了多少请求？</text>
+    <text x="576" y="39" font-size="18" font-weight="600" text-anchor="end" fill="#415d72">按请求条数</text>
+    <text x="24" y="87" font-size="20" font-weight="600" text-anchor="start" fill="#142f44">异常稳态</text>
+    <text x="576" y="87" font-size="20" font-weight="650" text-anchor="end" fill="#b9491b">33 / 960 条</text>
+    <rect x="24" y="101" width="552" height="19" rx="3" fill="#dce5ec"/>
+    <rect x="24" y="101" width="18.975" height="19" rx="3" fill="#b9491b"/>
+    <text x="24" y="169" font-size="20" font-weight="600" text-anchor="start" fill="#142f44">预定稳态</text>
+    <text x="576" y="169" font-size="20" font-weight="650" text-anchor="end" fill="#00776e">512 / 912 条</text>
+    <rect x="24" y="183" width="552" height="19" rx="3" fill="#dce5ec"/>
+    <rect x="24" y="183" width="309.895" height="19" rx="3" fill="#00776e"/>
+    <text x="24" y="251" font-size="20" font-weight="600" text-anchor="start" fill="#142f44">全程统计</text>
+    <text x="576" y="251" font-size="20" font-weight="650" text-anchor="end" fill="#55758e">12,000 / 12,000 条</text>
+    <rect x="24" y="265" width="552" height="19" rx="3" fill="#dce5ec"/>
+    <rect x="24" y="265" width="552" height="19" rx="3" fill="#55758e"/>
+    <text x="300" y="322" font-size="18" font-weight="500" text-anchor="middle" fill="#415d72">有色段表示纳入统计的比例，不表示时间位置或性能高低。</text>
+  </g>
+</svg>
