@@ -18,7 +18,7 @@ sitemap: false
 [查看全部 SGLang 文章](/categories/sglang/)
 
 <script>
-(function () {
+function routePerformanceSection() {
   if (!location.hash) return;
   var id;
   try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
@@ -27,5 +27,7 @@ sitemap: false
   if (id === '调度优化从有效工作量入手') id = '分块大小同时影响等候和启动次数';
   var stage = decode.includes(id) ? 'decode' : prefill.includes(id) ? 'prefill' : '';
   if (stage) location.replace('/posts/sglang-' + stage + '-performance/#' + encodeURIComponent(id));
-})();
+}
+window.addEventListener('hashchange', routePerformanceSection);
+routePerformanceSection();
 </script>

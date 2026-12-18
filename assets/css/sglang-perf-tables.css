@@ -1,0 +1,24 @@
+/* Only the paired performance posts load these rules. */
+article .content .table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+article .content .table-wrapper table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+article .content .table-wrapper :is(th, td[style*="right"]) {
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  article .content .table-wrapper table {
+    font-size: .86rem;
+    line-height: 1.55;
+  }
+  article .content .table-wrapper table :is(th, td) {
+    padding: .5rem .3rem;
+  }
+  article .content .table-wrapper td:first-child {
+    min-width: 3.2rem;
+  }
+}
