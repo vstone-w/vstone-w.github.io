@@ -1,0 +1,104 @@
+/* Only used by the Prefill and Decode article. */
+#decode-budget {
+  --ink: #142f44;
+  --muted: #415d72;
+  --paper: #f5f8fa;
+  --neutral: #dce5ec;
+  --accent: #00776e;
+  --slow: #b9491b;
+  margin: 1.5rem auto;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  max-width: 600px;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+  border-radius: 1rem;
+  color: var(--ink);
+}
+[data-bs-theme="dark"] #decode-budget, [data-mode="dark"] #decode-budget {
+  --ink: #f1f6fc;
+  --muted: #c4d5e3;
+  --paper: #162838;
+  --neutral: #3d5366;
+  --accent: #59d0be;
+  --slow: #ffae81;
+}
+#decode-budget .budget-title { font-size: 1.15rem; font-weight: 700; }
+#decode-budget .budget-presets:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .9rem;
+}
+#decode-budget button {
+  min-height: 44px;
+  border-radius: .5rem;
+  padding: .35rem .65rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--muted);
+  font-size: .92rem;
+}
+#decode-budget button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+#decode-budget .budget-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  column-gap: 1.75rem;
+  margin: 1.2rem 0 .7rem;
+}
+#decode-budget label { color: var(--muted); }
+#decode-budget label span { float: right; font-weight: 700; color: var(--ink); }
+#decode-budget input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  cursor: pointer;
+  accent-color: var(--accent);
+  margin: 0;
+}
+#decode-budget .budget-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+#decode-budget .budget-row b { font-size: 1.16rem; }
+#decode-budget .budget-track {
+  position: relative;
+  background: var(--neutral);
+  height: .85rem;
+  border-radius: .22rem;
+  margin: .7rem 0 1.05rem;
+}
+#decode-budget .budget-track::after {
+  content: "";
+  position: absolute;
+  left: var(--marker, 66.6667%);
+  top: -.3rem;
+  height: 1.45rem;
+  border-left: 2px solid var(--ink);
+}
+#decode-budget .budget-fill {
+  height: 100%;
+  width: var(--achieved, 59.43%);
+  background: var(--slow);
+  border-radius: inherit;
+}
+#decode-budget .budget-note {
+  text-align: right;
+  font-size: .94rem;
+  padding-top: .2rem;
+  color: var(--slow);
+}
+#decode-budget[data-met="true"] .budget-fill { background: var(--accent); }
+#decode-budget[data-met="true"] .budget-note { color: var(--accent); }
+@media print {
+  #decode-budget .budget-presets:not([hidden]), #decode-budget input { display: none; }
+  #decode-budget { break-inside: avoid; }
+}

@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="{{ '/assets/css/sglang-decode-budget.css' | relative_url }}">
+<div id="decode-budget" role="group" aria-label="按同一窗口估算 Decode 速率和步时">
+  <div class="budget-title">目标 14,735 token/s</div>
+  <div class="budget-presets" hidden>
+    <button type="button" data-preset="full">满批连续生成</button>
+    <button type="button" data-preset="partial">部分批次有空档</button>
+  </div>
+  <div class="budget-inputs">
+    <label>活跃序列 B <span>270</span><input type="range" min="16" max="512" value="270" data-key="batch" disabled></label>
+    <label>每步提交长度 A <span>4.0</span><input type="range" min="1" max="8" step="0.1" value="4" data-key="length" disabled></label>
+    <label>生成时间占比 U <span>90%</span><input type="range" min="20" max="100" value="90" data-key="share" disabled></label>
+    <label>平均步时 T <span>74 ms</span><input type="range" min="20" max="150" value="74" data-key="step" disabled></label>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="budget-row">估算提交速率 <b data-result="rate">13,135 token/s</b></div>
+    <div class="budget-track" aria-hidden="true"><div class="budget-fill"></div></div>
+    <div class="budget-row">允许的最长步时 <b data-result="limit">65.97 ms</b></div>
+    <div class="budget-note" data-result="delta">当前步时比预算长 8.03 ms</div>
+  </div>
+</div>
+<script src="{{ '/assets/js/sglang-decode-budget.js' | relative_url }}" defer></script>

@@ -1,66 +1,62 @@
-<svg role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 682" width="980" height="682">
-<title id="t">同样的吞吐，两种请求到达节奏</title>
-<desc id="d">按发送顺序，每轮 128 条请求。第一轮在第 65 到 96 条时在途数达到 25，平均等待 11.114 秒。第二轮同段在途峰值 18，平均等待 9.648 秒。</desc>
-<rect width="980" height="682" rx="24" fill="#f5f8fa"/>
-<g style="font-family:Inter,Segoe UI,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif;font-variant-numeric:tabular-nums" fill="#172f42">
-<text x="40" y="46" fill="#172f42" font-weight="650" text-anchor="start" font-size="26">同一服务连续两轮 · 每轮 128 条</text>
-<rect x="704.00" y="29.00" width="23.00" height="15.00" rx="4" fill="#bd4d20"/>
-<text x="735" y="44" fill="#bd4d20" font-weight="600" text-anchor="start" font-size="18">第一轮</text>
-<rect x="824.00" y="29.00" width="23.00" height="15.00" rx="4" fill="#007b78"/>
-<text x="855" y="44" fill="#007b78" font-weight="600" text-anchor="start" font-size="18">第二轮</text>
-<text x="40" y="91" fill="#172f42" font-weight="600" text-anchor="start" font-size="21">请求发出时的在途数</text>
-<text x="930" y="91" fill="#526575" font-weight="400" text-anchor="end" font-size="16">按发送序号对齐</text>
-<rect x="508.00" y="116.00" width="212.00" height="244.00" rx="4" fill="#fcead0"/>
-<line x1="84" y1="325.0" x2="932" y2="325.0" stroke="#d9e1e9" stroke-width="1.5" />
-<text x="66" y="331.0" fill="#526575" font-weight="400" text-anchor="end" font-size="17">0</text>
-<line x1="84" y1="266.2" x2="932" y2="266.2" stroke="#d9e1e9" stroke-width="1.5" />
-<text x="66" y="272.2" fill="#526575" font-weight="400" text-anchor="end" font-size="17">8</text>
-<line x1="84" y1="207.4" x2="932" y2="207.4" stroke="#7c8d9c" stroke-width="1.5" stroke-dasharray="5 5"/>
-<text x="66" y="213.4" fill="#526575" font-weight="400" text-anchor="end" font-size="17">16</text>
-<line x1="84" y1="148.60000000000002" x2="932" y2="148.60000000000002" stroke="#d9e1e9" stroke-width="1.5" />
-<text x="66" y="154.60000000000002" fill="#526575" font-weight="400" text-anchor="end" font-size="17">24</text>
-<text x="87.3125" y="350" fill="#526575" font-weight="400" text-anchor="middle" font-size="16">1</text>
-<text x="186.6875" y="350" fill="#526575" font-weight="400" text-anchor="middle" font-size="16">16</text>
-<text x="292.6875" y="350" fill="#526575" font-weight="400" text-anchor="middle" font-size="16">32</text>
-<text x="398.6875" y="350" fill="#526575" font-weight="400" text-anchor="middle" font-size="16">48</text>
-<text x="504.6875" y="350" fill="#526575" font-weight="400" text-anchor="middle" font-size="16">64</text>
-<text x="610.6875" y="350" fill="#526575" font-weight="400" text-anchor="middle" font-size="16">80</text>
-<text x="716.6875" y="350" fill="#526575" font-weight="400" text-anchor="middle" font-size="16">96</text>
-<text x="822.6875" y="350" fill="#526575" font-weight="400" text-anchor="middle" font-size="16">112</text>
-<text x="928.6875" y="350" fill="#526575" font-weight="400" text-anchor="middle" font-size="16">128</text>
-<polyline points="87.3,317.6 93.9,310.3 100.6,302.9 107.2,295.6 113.8,288.2 120.4,280.9 127.1,273.6 133.7,266.2 140.3,258.9 146.9,251.5 153.6,251.5 160.2,244.2 166.8,236.8 173.4,229.4 180.1,222.1 186.7,214.8 193.3,236.8 199.9,229.4 206.6,222.1 213.2,214.8 219.8,280.9 226.4,280.9 233.1,288.2 239.7,280.9 246.3,273.6 252.9,280.9 259.6,273.6 266.2,266.2 272.8,258.9 279.4,258.9 286.1,251.5 292.7,251.5 299.3,266.2 305.9,258.9 312.6,280.9 319.2,273.6 325.8,266.2 332.4,258.9 339.1,266.2 345.7,258.9 352.3,251.5 358.9,251.5 365.6,244.2 372.2,236.8 378.8,244.2 385.4,236.8 392.1,229.4 398.7,222.1 405.3,214.8 411.9,236.8 418.6,251.5 425.2,244.2 431.8,236.8 438.4,229.4 445.1,236.8 451.7,251.5 458.3,244.2 464.9,236.8 471.6,251.5 478.2,251.5 484.8,244.2 491.4,258.9 498.1,251.5 504.7,244.2 511.3,236.8 517.9,236.8 524.6,229.4 531.2,222.1 537.8,244.2 544.4,236.8 551.1,229.4 557.7,222.1 564.3,214.8 570.9,214.8 577.6,207.4 584.2,200.1 590.8,192.7 597.4,192.7 604.1,185.3 610.7,178.0 617.3,170.7 623.9,163.3 630.6,156.0 637.2,148.6 643.8,141.2 650.4,170.7 657.1,163.3 663.7,170.7 670.3,163.3 676.9,156.0 683.6,148.6 690.2,185.3 696.8,178.0 703.4,170.7 710.1,185.3 716.7,178.0 723.3,170.7 729.9,163.3 736.6,156.0 743.2,148.6 749.8,178.0 756.4,185.3 763.1,178.0 769.7,170.7 776.3,163.3 782.9,156.0 789.6,192.7 796.2,185.3 802.8,200.1 809.4,192.7 816.1,185.3 822.7,214.8 829.3,207.4 835.9,214.8 842.6,207.4 849.2,200.1 855.8,192.7 862.4,185.3 869.1,178.0 875.7,214.8 882.3,207.4 888.9,200.1 895.6,214.8 902.2,207.4 908.8,200.1 915.4,192.7 922.1,207.4 928.7,200.1" stroke="#bd4d20" fill="none" stroke-width="2.6" stroke-linejoin="round" opacity="0.94"/>
-<circle cx="643.8125" cy="141.25" r="4.6" fill="#bd4d20"/>
-<text x="643.8125" y="129.25" fill="#bd4d20" font-weight="700" text-anchor="middle" font-size="19">25</text>
-<polyline points="87.3,317.6 93.9,310.3 100.6,302.9 107.2,295.6 113.8,288.2 120.4,280.9 127.1,273.6 133.7,266.2 140.3,258.9 146.9,251.5 153.6,244.2 160.2,236.8 166.8,229.4 173.4,222.1 180.1,229.4 186.7,222.1 193.3,214.8 199.9,207.4 206.6,200.1 213.2,222.1 219.8,214.8 226.4,207.4 233.1,200.1 239.7,192.7 246.3,185.3 252.9,207.4 259.6,200.1 266.2,222.1 272.8,214.8 279.4,244.2 286.1,280.9 292.7,273.6 299.3,280.9 305.9,273.6 312.6,266.2 319.2,258.9 325.8,258.9 332.4,258.9 339.1,251.5 345.7,244.2 352.3,236.8 358.9,236.8 365.6,229.4 372.2,222.1 378.8,214.8 385.4,222.1 392.1,214.8 398.7,207.4 405.3,229.4 411.9,222.1 418.6,214.8 425.2,214.8 431.8,207.4 438.4,200.1 445.1,192.7 451.7,214.8 458.3,207.4 464.9,200.1 471.6,192.7 478.2,185.3 484.8,229.4 491.4,222.1 498.1,214.8 504.7,207.4 511.3,200.1 517.9,244.2 524.6,236.8 531.2,266.2 537.8,258.9 544.4,251.5 551.1,280.9 557.7,273.6 564.3,266.2 570.9,273.6 577.6,266.2 584.2,258.9 590.8,273.6 597.4,266.2 604.1,258.9 610.7,251.5 617.3,244.2 623.9,236.8 630.6,229.4 637.2,222.1 643.8,214.8 650.4,207.4 657.1,214.8 663.7,207.4 670.3,200.1 676.9,200.1 683.6,192.7 690.2,207.4 696.8,229.4 703.4,222.1 710.1,258.9 716.7,251.5 723.3,244.2 729.9,236.8 736.6,273.6 743.2,266.2 749.8,258.9 756.4,251.5 763.1,244.2 769.7,251.5 776.3,244.2 782.9,266.2 789.6,258.9 796.2,251.5 802.8,244.2 809.4,236.8 816.1,229.4 822.7,222.1 829.3,214.8 835.9,207.4 842.6,200.1 849.2,192.7 855.8,185.3 862.4,214.8 869.1,207.4 875.7,207.4 882.3,200.1 888.9,192.7 895.6,185.3 902.2,207.4 908.8,200.1 915.4,214.8 922.1,207.4 928.7,200.1" stroke="#007b78" fill="none" stroke-width="2.6" stroke-linejoin="round" opacity="0.94"/>
-<circle cx="246.3125" cy="185.35" r="4.6" fill="#007b78"/>
-<text x="246.3125" y="173.35" fill="#007b78" font-weight="700" text-anchor="middle" font-size="19">19</text>
-<text x="40" y="398" fill="#172f42" font-weight="600" text-anchor="start" font-size="21">每 32 条请求的平均首 token 等待时间（秒）</text>
-<rect x="508.00" y="415.00" width="212.00" height="207.00" rx="4" fill="#fcead0"/>
-<line x1="84" y1="584" x2="932" y2="584" stroke="#cfdae4" stroke-width="1.5" />
-<text x="66" y="590" fill="#526575" font-weight="400" text-anchor="end" font-size="17">0</text>
-<line x1="84" y1="524" x2="932" y2="524" stroke="#cfdae4" stroke-width="1.5" />
-<text x="66" y="530" fill="#526575" font-weight="400" text-anchor="end" font-size="17">5</text>
-<line x1="84" y1="464" x2="932" y2="464" stroke="#cfdae4" stroke-width="1.5" />
-<text x="66" y="470" fill="#526575" font-weight="400" text-anchor="end" font-size="17">10</text>
-<rect x="115.00" y="471.20" width="64.00" height="112.80" rx="4" fill="#bd4d20"/>
-<text x="147" y="461.19974125" fill="#bd4d20" font-weight="650" text-anchor="middle" font-size="17">9.400</text>
-<rect x="201.00" y="471.08" width="64.00" height="112.92" rx="4" fill="#007b78"/>
-<text x="233" y="461.07630174999997" fill="#007b78" font-weight="650" text-anchor="middle" font-size="17">9.410</text>
-<text x="190" y="608" fill="#526575" font-weight="400" text-anchor="middle" font-size="17">1–32</text>
-<rect x="327.00" y="468.14" width="64.00" height="115.86" rx="4" fill="#bd4d20"/>
-<text x="359" y="458.14041025" fill="#bd4d20" font-weight="650" text-anchor="middle" font-size="17">9.655</text>
-<rect x="413.00" y="466.55" width="64.00" height="117.45" rx="4" fill="#007b78"/>
-<text x="445" y="456.55294975" fill="#007b78" font-weight="650" text-anchor="middle" font-size="17">9.787</text>
-<text x="402" y="608" fill="#526575" font-weight="400" text-anchor="middle" font-size="17">33–64</text>
-<rect x="539.00" y="450.63" width="64.00" height="133.37" rx="4" fill="#bd4d20"/>
-<text x="571" y="440.632553125" fill="#bd4d20" font-weight="650" text-anchor="middle" font-size="17">11.114</text>
-<rect x="625.00" y="468.22" width="64.00" height="115.78" rx="4" fill="#007b78"/>
-<text x="657" y="458.22317050000004" fill="#007b78" font-weight="650" text-anchor="middle" font-size="17">9.648</text>
-<text x="614" y="608" fill="#526575" font-weight="400" text-anchor="middle" font-size="17">65–96</text>
-<rect x="751.00" y="458.35" width="64.00" height="125.65" rx="4" fill="#bd4d20"/>
-<text x="783" y="448.354744375" fill="#bd4d20" font-weight="650" text-anchor="middle" font-size="17">10.470</text>
-<rect x="837.00" y="466.85" width="64.00" height="117.15" rx="4" fill="#007b78"/>
-<text x="869" y="456.851684125" fill="#007b78" font-weight="650" text-anchor="middle" font-size="17">9.762</text>
-<text x="826" y="608" fill="#526575" font-weight="400" text-anchor="middle" font-size="17">97–128</text>
-<text x="40" y="654" fill="#526575" font-weight="400" text-anchor="start" font-size="16">同一轮内，发送顺序不等于完成顺序。单 token 请求按起止时间估算等待。整轮判定以原生 TTFT 为准。</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 518" width="600" height="518" role="img" aria-labelledby="title desc">
+  <title id="title">同一服务两轮的在途数与首 token 等待</title>
+  <desc id="desc">每轮 128 条请求，按发送顺序对齐。第一轮在途峰值 25，第二轮 19。第 65 到 96 条平均等待分别为 11.114 秒与 9.648 秒。</desc>
+  <rect width="600" height="518" rx="16" fill="#f5f8fa"/>
+  <g font-family="Inter, Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="24" y="40" font-size="24" font-weight="700" text-anchor="start" fill="#142f44">请求发出时的在途数</text>
+    <text x="576" y="39" font-size="18" font-weight="600" text-anchor="end" fill="#415d72">每轮 128 条</text>
+    <rect x="54" y="59" width="18" height="13" rx="2" fill="#b9491b"/>
+    <text x="78" y="72" font-size="19" font-weight="550" text-anchor="start" fill="#415d72">第一轮</text>
+    <rect x="173" y="59" width="18" height="13" rx="2" fill="#00776e"/>
+    <text x="197" y="72" font-size="19" font-weight="550" text-anchor="start" fill="#415d72">第二轮</text>
+    <text x="566" y="72" font-size="18" font-weight="500" text-anchor="end" fill="#415d72">按发送顺序对齐</text>
+    <rect x="308" y="90" width="128" height="132" rx="4" fill="#fce9d8"/>
+    <line x1="52" y1="215" x2="564" y2="215" stroke="#cfdae3" stroke-width="1.3"/>
+    <text x="39" y="221" font-size="18" font-weight="500" text-anchor="end" fill="#415d72">0</text>
+    <line x1="52" y1="177.16" x2="564" y2="177.16" stroke="#cfdae3" stroke-width="1.3"/>
+    <text x="39" y="183.16" font-size="18" font-weight="500" text-anchor="end" fill="#415d72">8</text>
+    <line x1="52" y1="139.32" x2="564" y2="139.32" stroke="#8da3b4" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <text x="39" y="145.32" font-size="18" font-weight="500" text-anchor="end" fill="#415d72">16</text>
+    <polyline points="54,210.27 58,205.54 62,200.81 66,196.08 70,191.35 74,186.62 78,181.89 82,177.16 86,172.43 90,167.7 94,167.7 98,162.97 102,158.24 106,153.51 110,148.78 114,144.05 118,158.24 122,153.51 126,148.78 130,144.05 134,186.62 138,186.62 142,191.35 146,186.62 150,181.89 154,186.62 158,181.89 162,177.16 166,172.43 170,172.43 174,167.7 178,167.7 182,177.16 186,172.43 190,186.62 194,181.89 198,177.16 202,172.43 206,177.16 210,172.43 214,167.7 218,167.7 222,162.97 226,158.24 230,162.97 234,158.24 238,153.51 242,148.78 246,144.05 250,158.24 254,167.7 258,162.97 262,158.24 266,153.51 270,158.24 274,167.7 278,162.97 282,158.24 286,167.7 290,167.7 294,162.97 298,172.43 302,167.7 306,162.97 310,158.24 314,158.24 318,153.51 322,148.78 326,162.97 330,158.24 334,153.51 338,148.78 342,144.05 346,144.05 350,139.32 354,134.59 358,129.86 362,129.86 366,125.13 370,120.4 374,115.67 378,110.94 382,106.21 386,101.48 390,96.75 394,115.67 398,110.94 402,115.67 406,110.94 410,106.21 414,101.48 418,125.13 422,120.4 426,115.67 430,125.13 434,120.4 438,115.67 442,110.94 446,106.21 450,101.48 454,120.4 458,125.13 462,120.4 466,115.67 470,110.94 474,106.21 478,129.86 482,125.13 486,134.59 490,129.86 494,125.13 498,144.05 502,139.32 506,144.05 510,139.32 514,134.59 518,129.86 522,125.13 526,120.4 530,144.05 534,139.32 538,134.59 542,144.05 546,139.32 550,134.59 554,129.86 558,139.32 562,134.59" stroke="#b9491b" fill="none" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="390" cy="96.75" r="4" fill="#b9491b"/>
+    <text x="390" y="87.75" font-size="20" font-weight="700" text-anchor="middle" fill="#b9491b">25</text>
+    <polyline points="54,210.27 58,205.54 62,200.81 66,196.08 70,191.35 74,186.62 78,181.89 82,177.16 86,172.43 90,167.7 94,162.97 98,158.24 102,153.51 106,148.78 110,153.51 114,148.78 118,144.05 122,139.32 126,134.59 130,148.78 134,144.05 138,139.32 142,134.59 146,129.86 150,125.13 154,139.32 158,134.59 162,148.78 166,144.05 170,162.97 174,186.62 178,181.89 182,186.62 186,181.89 190,177.16 194,172.43 198,172.43 202,172.43 206,167.7 210,162.97 214,158.24 218,158.24 222,153.51 226,148.78 230,144.05 234,148.78 238,144.05 242,139.32 246,153.51 250,148.78 254,144.05 258,144.05 262,139.32 266,134.59 270,129.86 274,144.05 278,139.32 282,134.59 286,129.86 290,125.13 294,153.51 298,148.78 302,144.05 306,139.32 310,134.59 314,162.97 318,158.24 322,177.16 326,172.43 330,167.7 334,186.62 338,181.89 342,177.16 346,181.89 350,177.16 354,172.43 358,181.89 362,177.16 366,172.43 370,167.7 374,162.97 378,158.24 382,153.51 386,148.78 390,144.05 394,139.32 398,144.05 402,139.32 406,134.59 410,134.59 414,129.86 418,139.32 422,153.51 426,148.78 430,172.43 434,167.7 438,162.97 442,158.24 446,181.89 450,177.16 454,172.43 458,167.7 462,162.97 466,167.7 470,162.97 474,177.16 478,172.43 482,167.7 486,162.97 490,158.24 494,153.51 498,148.78 502,144.05 506,139.32 510,134.59 514,129.86 518,125.13 522,144.05 526,139.32 530,139.32 534,134.59 538,129.86 542,125.13 546,139.32 550,134.59 554,144.05 558,139.32 562,134.59" stroke="#00776e" fill="none" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="150" cy="125.13" r="4" fill="#00776e"/>
+    <text x="150" y="116.13" font-size="20" font-weight="700" text-anchor="middle" fill="#00776e">19</text>
+    <text x="54" y="244" font-size="18" font-weight="500" text-anchor="middle" fill="#415d72">1</text>
+    <text x="178" y="244" font-size="18" font-weight="500" text-anchor="middle" fill="#415d72">32</text>
+    <text x="306" y="244" font-size="18" font-weight="500" text-anchor="middle" fill="#415d72">64</text>
+    <text x="434" y="244" font-size="18" font-weight="500" text-anchor="middle" fill="#415d72">96</text>
+    <text x="562" y="244" font-size="18" font-weight="500" text-anchor="middle" fill="#415d72">128</text>
+    <text x="24" y="288" font-size="22" font-weight="650" text-anchor="start" fill="#142f44">每 32 条请求的平均等待</text>
+    <text x="576" y="288" font-size="18" font-weight="500" text-anchor="end" fill="#415d72">单位为秒</text>
+    <rect x="308" y="301" width="128" height="184" rx="4" fill="#fce9d8"/>
+    <line x1="52" y1="439" x2="564" y2="439" stroke="#cfdae3" stroke-width="1.4"/>
+    <text x="39" y="445" font-size="18" font-weight="500" text-anchor="end" fill="#415d72">0</text>
+    <line x1="52" y1="389" x2="564" y2="389" stroke="#cfdae3" stroke-width="1.4"/>
+    <text x="39" y="395" font-size="18" font-weight="500" text-anchor="end" fill="#415d72">5</text>
+    <line x1="52" y1="339" x2="564" y2="339" stroke="#899eae" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="39" y="345" font-size="18" font-weight="500" text-anchor="end" fill="#415d72">10</text>
+    <rect x="66" y="345" width="40" height="94" rx="2" fill="#b9491b"/>
+    <text x="86" y="334" font-size="17.5" font-weight="670" text-anchor="middle" fill="#b9491b">9.400</text>
+    <rect x="126" y="344.897" width="40" height="94.103" rx="2" fill="#00776e"/>
+    <text x="146" y="333.897" font-size="17.5" font-weight="670" text-anchor="middle" fill="#00776e">9.410</text>
+    <text x="116" y="467" font-size="19" font-weight="500" text-anchor="middle" fill="#415d72">1–32</text>
+    <rect x="194" y="342.45" width="40" height="96.55" rx="2" fill="#b9491b"/>
+    <text x="214" y="331.45" font-size="17.5" font-weight="670" text-anchor="middle" fill="#b9491b">9.655</text>
+    <rect x="254" y="341.127" width="40" height="97.873" rx="2" fill="#00776e"/>
+    <text x="274" y="330.127" font-size="17.5" font-weight="670" text-anchor="middle" fill="#00776e">9.787</text>
+    <text x="244" y="467" font-size="19" font-weight="500" text-anchor="middle" fill="#415d72">33–64</text>
+    <rect x="322" y="327.86" width="40" height="111.14" rx="2" fill="#b9491b"/>
+    <text x="342" y="316.86" font-size="17.5" font-weight="670" text-anchor="middle" fill="#b9491b">11.114</text>
+    <rect x="382" y="342.519" width="40" height="96.481" rx="2" fill="#00776e"/>
+    <text x="402" y="331.519" font-size="17.5" font-weight="670" text-anchor="middle" fill="#00776e">9.648</text>
+    <text x="372" y="467" font-size="19" font-weight="700" text-anchor="middle" fill="#142f44">65–96</text>
+    <rect x="450" y="334.296" width="40" height="104.704" rx="2" fill="#b9491b"/>
+    <text x="470" y="323.296" font-size="17.5" font-weight="670" text-anchor="middle" fill="#b9491b">10.470</text>
+    <rect x="510" y="341.376" width="40" height="97.624" rx="2" fill="#00776e"/>
+    <text x="530" y="330.376" font-size="17.5" font-weight="670" text-anchor="middle" fill="#00776e">9.762</text>
+    <text x="500" y="467" font-size="19" font-weight="500" text-anchor="middle" fill="#415d72">97–128</text>
+    <text x="24" y="502" font-size="18" font-weight="500" text-anchor="start" fill="#415d72">分组用单 token 请求起止时间估算，整轮以原生 TTFT 为准。</text>
+  </g>
+</svg>

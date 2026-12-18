@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 476" width="600" height="476" role="img" aria-labelledby="title desc">
+  <title id="title">集合通信耗时里的两种等待模式</title>
+  <desc id="desc">示意图，横轴表示相对时间。上图 rank 2 最晚到达，其他卡等待它完成前驱算子。下图各卡同时进入，传输耗时长，应先查消息大小和链路。</desc>
+  <rect width="600" height="476" rx="16" fill="#f5f8fa"/>
+  <g font-family="Inter, Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="24" y="40" font-size="24" font-weight="700" text-anchor="start" fill="#142f44">集合通信为什么耗时长？</text>
+    <text x="576" y="39" font-size="18" font-weight="600" text-anchor="end" fill="#415d72">原理示意</text>
+    <rect x="24" y="66" width="18" height="13" rx="2" fill="#55758e"/>
+    <text x="48" y="79" font-size="19" font-weight="550" text-anchor="start" fill="#415d72">前驱计算</text>
+    <rect x="185" y="66" width="18" height="13" rx="2" fill="#b9491b"/>
+    <text x="209" y="79" font-size="19" font-weight="550" text-anchor="start" fill="#415d72">等其他卡</text>
+    <rect x="348" y="66" width="18" height="13" rx="2" fill="#00776e"/>
+    <text x="372" y="79" font-size="19" font-weight="550" text-anchor="start" fill="#415d72">传输</text>
+    <text x="24" y="124" font-size="21" font-weight="700" text-anchor="start" fill="#142f44">① 到达分散，结束集中</text>
+    <text x="575" y="124" font-size="18" font-weight="500" text-anchor="end" fill="#415d72">先查 rank 2 的前驱</text>
+    <text x="24" y="161" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">rank 0</text>
+    <rect x="110" y="143" width="115" height="22" rx="2" fill="#55758e"/>
+    <rect x="227" y="143" width="200" height="22" rx="2" fill="#b9491b"/>
+    <rect x="429" y="143" width="137" height="22" rx="2" fill="#00776e"/>
+    <text x="24" y="195" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">rank 1</text>
+    <rect x="110" y="177" width="177" height="22" rx="2" fill="#55758e"/>
+    <rect x="289" y="177" width="138" height="22" rx="2" fill="#b9491b"/>
+    <rect x="429" y="177" width="137" height="22" rx="2" fill="#00776e"/>
+    <text x="24" y="229" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">rank 2</text>
+    <rect x="110" y="211" width="317" height="22" rx="2" fill="#55758e"/>
+    <rect x="429" y="211" width="137" height="22" rx="2" fill="#00776e"/>
+    <line x1="428" y1="136" x2="428" y2="242" stroke="#142f44" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="24" y1="256" x2="576" y2="256" stroke="#dce5ec" stroke-width="1.4"/>
+    <text x="24" y="295" font-size="21" font-weight="700" text-anchor="start" fill="#142f44">② 到达同步，传输仍长</text>
+    <text x="575" y="295" font-size="18" font-weight="500" text-anchor="end" fill="#415d72">先查消息量和拓扑</text>
+    <text x="24" y="332" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">rank 0</text>
+    <rect x="110" y="314" width="123" height="22" rx="2" fill="#55758e"/>
+    <rect x="235" y="314" width="331" height="22" rx="2" fill="#00776e"/>
+    <text x="24" y="366" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">rank 1</text>
+    <rect x="110" y="348" width="123" height="22" rx="2" fill="#55758e"/>
+    <rect x="235" y="348" width="331" height="22" rx="2" fill="#00776e"/>
+    <text x="24" y="400" font-size="18" font-weight="550" text-anchor="start" fill="#415d72">rank 2</text>
+    <rect x="110" y="382" width="123" height="22" rx="2" fill="#55758e"/>
+    <rect x="235" y="382" width="331" height="22" rx="2" fill="#00776e"/>
+    <line x1="234" y1="307" x2="234" y2="413" stroke="#142f44" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="110" y1="425" x2="567" y2="425" stroke="#415d72" stroke-width="1.5"/>
+    <polyline points="558,420 567,425 558,430" stroke="#415d72" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="24" y="432" font-size="18" font-weight="500" text-anchor="start" fill="#415d72">时间</text>
+    <text x="300" y="460" font-size="18" font-weight="500" text-anchor="middle" fill="#415d72">用同一层、同一步、同一通信组对齐各卡事件</text>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 411" width="600" height="411" role="img" aria-labelledby="title desc">
+  <title id="title">同一 Decode 服务的三轮随机抽题结果</title>
+  <desc id="desc">A、B、C 的整机输出吞吐分别为 16,415、17,266、13,492 token/s。B 的 ITL 最长，吞吐最高。C 的 ITL 最短，吞吐却低于 14,735 token/s 的目标。</desc>
+  <rect width="600" height="411" rx="16" fill="#f5f8fa"/>
+  <g font-family="Inter, Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="24" y="40" font-size="24" font-weight="700" text-anchor="start" fill="#142f44">ITL 最短的一轮，输出吞吐最低</text>
+    <text x="576" y="39" font-size="18" font-weight="600" text-anchor="end" fill="#415d72">每轮 304 条</text>
+    <text x="24" y="86" font-size="20" font-weight="550" text-anchor="start" fill="#415d72">整机输出 · token/s</text>
+    <text x="422.64" y="86" font-size="19" font-weight="600" text-anchor="middle" fill="#415d72">目标 14,735</text>
+    <text x="26" y="125" font-size="21" font-weight="750" text-anchor="start" fill="#55758e">A</text>
+    <rect x="69" y="103" width="393.96" height="27" rx="2" fill="#55758e"/>
+    <text x="574" y="125" font-size="22" font-weight="700" text-anchor="end" fill="#55758e">16,415</text>
+    <text x="26" y="173" font-size="21" font-weight="750" text-anchor="start" fill="#00776e">B</text>
+    <rect x="69" y="151" width="414.384" height="27" rx="2" fill="#00776e"/>
+    <text x="574" y="173" font-size="22" font-weight="700" text-anchor="end" fill="#00776e">17,266</text>
+    <text x="26" y="221" font-size="21" font-weight="750" text-anchor="start" fill="#b9491b">C</text>
+    <rect x="69" y="199" width="323.808" height="27" rx="2" fill="#b9491b"/>
+    <text x="574" y="221" font-size="22" font-weight="700" text-anchor="end" fill="#b9491b">13,492</text>
+    <line x1="422.64" y1="93" x2="422.64" y2="239" stroke="#142f44" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="24" y1="251" x2="576" y2="251" stroke="#dce5ec" stroke-width="1.4"/>
+    <text x="46" y="282" font-size="19" font-weight="500" text-anchor="middle" fill="#415d72">轮次</text>
+    <text x="158" y="282" font-size="19" font-weight="500" text-anchor="middle" fill="#415d72">接受长度</text>
+    <text x="347" y="282" font-size="19" font-weight="500" text-anchor="middle" fill="#415d72">ITL (ms)</text>
+    <text x="507" y="282" font-size="19" font-weight="500" text-anchor="middle" fill="#415d72">TPOT (ms)</text>
+    <text x="46" y="316" font-size="21" font-weight="700" text-anchor="middle" fill="#55758e">A</text>
+    <text x="158" y="316" font-size="21" font-weight="500" text-anchor="middle" fill="#142f44">4.6938</text>
+    <text x="347" y="316" font-size="21" font-weight="700" text-anchor="middle" fill="#55758e">76.1</text>
+    <text x="507" y="316" font-size="21" font-weight="500" text-anchor="middle" fill="#142f44">16.0</text>
+    <text x="46" y="350" font-size="21" font-weight="700" text-anchor="middle" fill="#00776e">B</text>
+    <text x="158" y="350" font-size="21" font-weight="500" text-anchor="middle" fill="#142f44">4.8004</text>
+    <text x="347" y="350" font-size="21" font-weight="700" text-anchor="middle" fill="#00776e">79.7</text>
+    <text x="507" y="350" font-size="21" font-weight="500" text-anchor="middle" fill="#142f44">15.7</text>
+    <text x="46" y="384" font-size="21" font-weight="700" text-anchor="middle" fill="#b9491b">C</text>
+    <text x="158" y="384" font-size="21" font-weight="500" text-anchor="middle" fill="#142f44">4.2314</text>
+    <text x="347" y="384" font-size="21" font-weight="700" text-anchor="middle" fill="#b9491b">73.3</text>
+    <text x="507" y="384" font-size="21" font-weight="500" text-anchor="middle" fill="#142f44">17.3</text>
+  </g>
+</svg>

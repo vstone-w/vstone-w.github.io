@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 363" width="600" height="363" role="img" aria-labelledby="title desc">
+  <title id="title">两次 64K 测试中命中与新增的输入</title>
+  <desc id="desc">零缓存 8,388,608 token 全部重算。前缀组 8,389,192 个输入中命中 7,536,640，新增 852,552。对应逻辑吞吐 906,486，新增 92,122 token/s。</desc>
+  <rect width="600" height="363" rx="16" fill="#f5f8fa"/>
+  <g font-family="Inter, Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="24" y="40" font-size="24" font-weight="700" text-anchor="start" fill="#142f44">64K 输入，哪些 token 需要重算？</text>
+    <text x="576" y="39" font-size="18" font-weight="600" text-anchor="end" fill="#415d72">各 128 条</text>
+    <text x="24" y="85" font-size="21" font-weight="650" text-anchor="start" fill="#142f44">零缓存</text>
+    <text x="576" y="85" font-size="20" font-weight="650" text-anchor="end" fill="#00776e">全量新增 8,388,608</text>
+    <rect x="24" y="99" width="552" height="25" rx="3" fill="#00776e"/>
+    <text x="24" y="163" font-size="21" font-weight="650" text-anchor="start" fill="#142f44">90% 单前缀</text>
+    <text x="576" y="163" font-size="20" font-weight="550" text-anchor="end" fill="#415d72">逻辑输入 8,389,192</text>
+    <rect x="24" y="177" width="495.903" height="25" rx="2" fill="#55758e"/>
+    <rect x="519.903" y="177" width="56.097" height="25" rx="2" fill="#00776e"/>
+    <rect x="24" y="221" width="18" height="13" rx="2" fill="#55758e"/>
+    <text x="48" y="234" font-size="19" font-weight="550" text-anchor="start" fill="#415d72">命中 7,536,640（89.84%）</text>
+    <rect x="356" y="221" width="18" height="13" rx="2" fill="#00776e"/>
+    <text x="381" y="234" font-size="19" font-weight="600" text-anchor="start" fill="#00776e">新增 852,552</text>
+    <line x1="24" y1="254" x2="576" y2="254" stroke="#dce5ec" stroke-width="1.4"/>
+    <text x="24" y="286" font-size="20" font-weight="650" text-anchor="start" fill="#142f44">前缀组速率</text>
+    <text x="576" y="286" font-size="19" font-weight="500" text-anchor="end" fill="#415d72">同一窗口 9.2546 秒</text>
+    <text x="24" y="325" font-size="19" font-weight="500" text-anchor="start" fill="#415d72">逻辑</text>
+    <text x="78" y="326" font-size="26" font-weight="700" text-anchor="start" fill="#255e98">906,486</text>
+    <text x="252" y="325" font-size="19" font-weight="500" text-anchor="start" fill="#415d72">新增</text>
+    <text x="307" y="326" font-size="26" font-weight="700" text-anchor="start" fill="#00776e">92,122</text>
+    <text x="576" y="326" font-size="19" font-weight="500" text-anchor="end" fill="#415d72">token/s</text>
+  </g>
+</svg>

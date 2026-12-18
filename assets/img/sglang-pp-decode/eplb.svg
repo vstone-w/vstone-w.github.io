@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 419" width="600" height="419" role="img" aria-labelledby="title desc">
+  <title id="title">首次在线重排前后的设备耗时</title>
+  <desc id="desc">16 个 rank 取中位数，单位毫秒。MegaMoE 累计缩短 970.48 毫秒，注意力累计变化仅 0.15 毫秒，设备时间线缩短 975.77 毫秒。</desc>
+  <rect width="600" height="419" rx="16" fill="#f5f8fa"/>
+  <g font-family="Inter, Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="24" y="40" font-size="24" font-weight="700" text-anchor="start" fill="#142f44">在线重排后，哪段时间缩短了？</text>
+    <text x="576" y="39" font-size="18" font-weight="600" text-anchor="end" fill="#415d72">16 个 rank</text>
+    <rect x="24" y="68" width="18" height="13" rx="2" fill="#55758e"/>
+    <text x="48" y="81" font-size="19" font-weight="550" text-anchor="start" fill="#415d72">重排前</text>
+    <rect x="153" y="68" width="18" height="13" rx="2" fill="#00776e"/>
+    <text x="177" y="81" font-size="19" font-weight="550" text-anchor="start" fill="#415d72">重排后</text>
+    <text x="576" y="81" font-size="19" font-weight="500" text-anchor="end" fill="#415d72">中位数 · 毫秒</text>
+    <text x="24" y="122" font-size="21" font-weight="650" text-anchor="start" fill="#142f44">MegaMoE 累计</text>
+    <text x="576" y="122" font-size="21" font-weight="650" text-anchor="end" fill="#00776e">−970.48 ms</text>
+    <rect x="24" y="134" width="256.713" height="17" rx="2" fill="#55758e"/>
+    <text x="290.713" y="150" font-size="19" font-weight="600" text-anchor="start" fill="#415d72">1,782.73</text>
+    <rect x="24" y="161" width="116.964" height="17" rx="2" fill="#00776e"/>
+    <text x="150.964" y="177" font-size="19" font-weight="600" text-anchor="start" fill="#00776e">812.25</text>
+    <text x="24" y="221" font-size="21" font-weight="650" text-anchor="start" fill="#142f44">SparseFlashMla 累计</text>
+    <text x="576" y="221" font-size="21" font-weight="650" text-anchor="end" fill="#415d72">+0.15 ms</text>
+    <rect x="24" y="233" width="45.855" height="17" rx="2" fill="#55758e"/>
+    <text x="79.855" y="249" font-size="19" font-weight="600" text-anchor="start" fill="#415d72">318.44</text>
+    <rect x="24" y="260" width="45.877" height="17" rx="2" fill="#00776e"/>
+    <text x="79.877" y="276" font-size="19" font-weight="600" text-anchor="start" fill="#00776e">318.59</text>
+    <text x="24" y="320" font-size="21" font-weight="650" text-anchor="start" fill="#142f44">设备时间线跨度</text>
+    <text x="576" y="320" font-size="21" font-weight="650" text-anchor="end" fill="#00776e">−975.77 ms</text>
+    <rect x="24" y="332" width="431.192" height="17" rx="2" fill="#55758e"/>
+    <text x="465.192" y="348" font-size="19" font-weight="600" text-anchor="start" fill="#415d72">2,994.39</text>
+    <rect x="24" y="359" width="290.681" height="17" rx="2" fill="#00776e"/>
+    <text x="324.681" y="375" font-size="19" font-weight="600" text-anchor="start" fill="#00776e">2,018.62</text>
+  </g>
+</svg>
