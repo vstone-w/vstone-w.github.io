@@ -131,6 +131,13 @@ defaults:
       # DO NOT modify the following parameter unless you are confident enough
       # to update the code of all other post links in this project.
       permalink: /posts/:title/
+  # Every daily digest shares the file name stem "sglang-vllm-ascend-pr-daily", so the rule
+  # above gives all issues the same URL and each new issue replaces the previous one.
+  # This scope gives each issue its own URL; other posts are not affected.
+  - scope:
+      path: "_posts/*-sglang-vllm-ascend-pr-daily.md"
+    values:
+      permalink: /posts/sglang-vllm-ascend-pr-daily-:year-:month-:day/
   - scope:
       path: _drafts
     values:
